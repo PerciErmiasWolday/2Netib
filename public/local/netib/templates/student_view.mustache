@@ -1,0 +1,16 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/student_view
+
+    A button that shows the course as a student sees it.
+
+    Context variables required for this template:
+    * see local_netib\output\parts::student_view_url
+
+    Example context (json):
+    {"previewurl": "#"}
+}}
+<form method="post" action="{{previewurl}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><button class="btn btn-outline-primary">{{#str}}viewasstudent, local_netib{{/str}}</button></form>

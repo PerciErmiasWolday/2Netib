@@ -1,0 +1,18 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/courses_panel
+
+    The list of courses that opens beside another page.
+
+    Context variables required for this template:
+    * see local_netib\output\courses
+
+    Example context (json):
+    {"groups": [], "isempty": true, "allurl": "#"}
+}}
+<div class="nb-panel-head"><h2 id="nb-courses-title">{{#str}}courses{{/str}}</h2><button type="button" class="nb-icon" data-close="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="nb-hidden">{{#str}}closebuttontitle{{/str}}</span></button></div>
+{{> local_netib/courses_list }}
+<p><a href="{{allurl}}">{{#str}}viewallcourses, local_netib{{/str}}</a></p>

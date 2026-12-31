@@ -1,0 +1,24 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/discussions
+
+    Forums of a course.
+
+    Context variables required for this template:
+    * see discussions.php
+
+    Example context (json):
+    {"hasforums": false}
+}}
+<header class="nb-head"><h1>{{#str}}discussions, local_netib{{/str}}</h1></header>
+{{#forums}}
+<section class="nb-section">
+    <div class="nb-section-head"><h2><a href="{{url}}">{{name}}</a></h2></div>
+    {{#haslatest}}<ul class="nb-list">{{#latest}}<li class="nb-row"><div class="nb-row-main"><a class="nb-row-title" href="{{url}}">{{name}}</a><div class="nb-row-meta"><span>{{author}}</span><span>{{moment}}</span></div></div></li>{{/latest}}</ul>{{/haslatest}}
+    {{^haslatest}}<p class="nb-empty">{{#str}}nodiscussions, local_netib{{/str}}</p>{{/haslatest}}
+</section>
+{{/forums}}
+{{^hasforums}}<p class="nb-empty">{{#str}}nodiscussions, local_netib{{/str}}</p>{{/hasforums}}

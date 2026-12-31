@@ -1,0 +1,16 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/contact_fields
+
+    What the form and the preview of a message carry along.
+
+    Context variables required for this template:
+    * see local_netib\output\contact
+
+    Example context (json):
+    {"courseid": 1}
+}}
+<input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="id" value="{{courseid}}"><input type="hidden" name="about" value="{{cmid}}"><input type="hidden" name="to" value="{{single}}"><input type="hidden" name="group" value="{{group}}"><input type="hidden" name="audience" value="{{audience}}">

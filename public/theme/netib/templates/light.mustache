@@ -1,0 +1,51 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template theme_netib/light
+
+    Page frame of the 2Netib pages. Every part of it works without JavaScript.
+
+    Context variables required for this template:
+    * see theme_netib\output\light_layout
+
+    Example context (json):
+    {
+        "title": "Today",
+        "maincontent": "<p>Page</p>"
+    }
+}}
+{{{doctype}}}
+<html {{{htmlattributes}}}>
+<head>
+    <meta charset="utf-8">
+    <title>{{title}}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="{{favicon}}">
+    <link rel="stylesheet" href="{{csshref}}">
+    {{{headcode}}}
+    {{{additionalhead}}}
+</head>
+<body {{{bodyattributes}}}>
+<a class="nb-skip" href="#main">{{#str}}skiptomain, theme_netib{{/str}}</a>
+{{{additionaltop}}}
+{{#frame}}{{> theme_netib/frame }}{{/frame}}
+{{#course}}{{> theme_netib/coursebar }}{{/course}}
+<main id="main" class="nb-page" tabindex="-1">
+    {{#maintenance}}<div class="nb-notices" role="status">{{{maintenance}}}</div>{{/maintenance}}
+    {{#notices}}<div class="nb-notices">{{{notices}}}</div>{{/notices}}
+    {{{maincontent}}}
+</main>
+<footer class="nb-footer">
+    <p>{{#str}}footer, theme_netib{{/str}}</p>
+    {{{footerhtml}}}
+</footer>
+{{{endcode}}}
+{{> local_netib/logout_guard }}
+{{#scripts}}<script src="{{.}}" defer></script>{{/scripts}}
+{{#session}}<script src="{{script}}" data-service="{{service}}" data-sesskey="{{sesskey}}" data-timeout="{{timeout}}" data-warning="{{warning}}" data-texts="{{texts}}" defer></script>{{/session}}
+{{{additionalbottom}}}
+</body>
+</html>

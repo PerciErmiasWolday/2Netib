@@ -1,0 +1,28 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template theme_boost/footer
+
+    The foot of the pages that Moodle draws, with the same look as on the pages of 2Netib. Everything that Moodle and its plugins
+    put here stays. Only the round button that opened it is gone, because the foot is always visible.
+
+    Context variables required for this template:
+    * output - the core renderer
+
+    Example context (json):
+    {"output": {"supportemail": "<a href=\"#\">Contact site support</a>", "standard_footer_html": ""} }
+}}
+<footer id="page-footer" class="nb-footer nb-footer-moodle">
+    <p>{{#str}}footer, theme_netib{{/str}}</p>
+    <div class="nb-footer-links">
+        {{#output.has_popover_links}}{{{ output.page_doc_link }}} {{{ output.services_support_link }}} {{{ output.supportemail }}}{{/output.has_popover_links}}
+        {{#output.has_communication_links}}{{{ output.communication_link }}}{{/output.has_communication_links}}
+    </div>
+    <div class="tool_usertours-resettourcontainer"></div>
+    {{#output.telemetry_traceid}}<p><span id="telemetry_traceid" class="d-none">{{{ output.telemetry_traceid }}}</span><a href="#" data-action="copytoclipboard" data-clipboard-target="#telemetry_traceid" data-clipboard-success-message="{{#str}}telemetrytraceidfooterlinkcopied, core{{/str}}">{{#str}}telemetrytraceidfooterlink, core{{/str}}</a></p>{{#js}}require(['core/copy_to_clipboard']);{{/js}}{{/output.telemetry_traceid}}
+    {{{ output.standard_footer_html }}}
+    {{{ output.standard_end_of_body_html }}}
+    <div class="nb-footer-debug">{{{ output.debug_footer_html }}}</div>
+</footer>

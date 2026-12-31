@@ -1,0 +1,81 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/grades_course
+
+    The results of a student in one course.
+
+    Context variables required for this template:
+    * see local_netib\output\grades::export_course
+
+    Example context (json):
+    {"name": "Mathematics Grade 9", "overviewurl": "#", "courseurl": "#", "total": {"text": "116 / 140", "percentage": "82.9%"}, "basis": "Based on graded work.", "hasgroups": false, "groups": []}
+}}
+<a class="nb-back" href="{{overviewurl}}">{{#str}}backtogrades, local_netib{{/str}}</a>
+<header class="nb-head nb-head-row">
+    <h1>{{#str}}mygrades, local_netib{{/str}}</h1>
+    {{#canwhatif}}<a class="btn btn-outline-primary" href="{{whatifurl}}">{{#str}}whatif_open, local_netib{{/str}}</a>{{/canwhatif}}
+</header>
+{{#isbusy}}<div class="nb-notice" role="status"><p>{{#str}}coursebusy, local_netib{{/str}} <a href="{{url}}">{{#str}}reloadpage, local_netib{{/str}}</a></p></div>{{/isbusy}}
+{{^isbusy}}
+{{#iswhatif}}
+<div class="nb-notice nb-whatif">
+    <h2>{{#str}}whatif, local_netib{{/str}}</h2>
+    <p>{{#str}}whatif_intro, local_netib{{/str}}</p>
+</div>
+{{/iswhatif}}
+<dl class="nb-figures">
+    <div><dt>{{#iswhatif}}{{#str}}officialgrade, local_netib{{/str}}{{/iswhatif}}{{^iswhatif}}{{#str}}currentgrade, local_netib{{/str}}{{/iswhatif}}</dt>
+        <dd>{{#total}}{{text}}{{/total}}{{^total}}{{#iswithheld}}{{#str}}totalwithheld, local_netib{{/str}}{{/iswithheld}}{{^iswithheld}}{{#str}}nogradeyet, local_netib{{/str}}{{/iswithheld}}{{/total}}</dd></div>
+    {{#total}}
+    {{#percentage}}<div><dt>{{#str}}percentage, grades{{/str}}</dt><dd>{{percentage}}</dd></div>{{/percentage}}
+    {{#letter}}<div><dt>{{#str}}lettergrade, local_netib{{/str}}</dt><dd>{{letter}}</dd></div>{{/letter}}
+    {{/total}}
+    {{#estimate}}<div class="nb-estimate" role="status"><dt>{{#str}}whatif_result, local_netib{{/str}}</dt><dd>{{text}}{{#percentage}} <span class="nb-percent">{{percentage}}</span>{{/percentage}}</dd></div>{{/estimate}}
+</dl>
+{{^iswhatif}}<p class="nb-muted nb-small">{{basis}}</p>
+<div class="nb-section">{{> local_netib/work_counts }}</div>{{/iswhatif}}
+{{#haserrors}}<div class="nb-notice nb-notice-error" role="alert"><p>{{#str}}whatif_errors, local_netib{{/str}}</p></div>{{/haserrors}}
+{{#iswhatif}}<form method="get" action="">
+<input type="hidden" name="id" value="{{id}}"><input type="hidden" name="whatif" value="1">{{/iswhatif}}
+{{#groups}}
+<section class="nb-section">
+    <div class="nb-section-head">
+        <h2>{{title}}</h2>
+        {{#total}}<div class="nb-total">{{> local_netib/result }}{{#weight}} <span class="nb-muted nb-small">{{weight}}</span>{{/weight}}</div>{{/total}}
+    </div>
+    <ul class="nb-list">
+        {{#items}}
+        <li class="nb-row{{#input}} nb-row-stack{{/input}}{{^input}} nb-row-wrap{{/input}}">
+            <div class="nb-row-main">
+                {{#url}}<a class="nb-row-title" href="{{url}}">{{name}}</a>{{/url}}{{^url}}<span class="nb-row-title">{{name}}</span>{{/url}}
+                <div class="nb-row-meta"><span>{{kind}}</span>{{#details}}<span>{{.}}</span>{{/details}}</div>
+                <div><span class="nb-status nb-status-{{status.style}}">{{status.label}}</span></div>
+            </div>
+            <div class="nb-row-side{{^input}} nb-total{{/input}}">
+                {{^input}}{{#result}}{{> local_netib/result }}{{/result}}{{/input}}
+                {{#input}}{{#result}}<span class="nb-score">{{text}}</span>{{/result}}{{/input}}
+                {{#input}}<label class="nb-guess"><span>{{#str}}whatif_guess, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></span>
+                    <input type="text" inputmode="decimal" autocomplete="off" name="guess[{{id}}]" value="{{value}}"{{#error}} aria-invalid="true" aria-describedby="nb-guess-{{id}}"{{/error}}> / {{max}}</label>
+                    {{#error}}<p class="nb-error" id="nb-guess-{{id}}">{{error}}</p>{{/error}}{{/input}}
+            </div>
+            {{#feedback}}{{^iswhatif}}<div class="nb-quote nb-rich">{{{feedback}}}</div>{{/iswhatif}}{{/feedback}}
+        </li>
+        {{/items}}
+    </ul>
+</section>
+{{/groups}}
+{{^hasgroups}}<p class="nb-empty">{{#str}}nothinggraded, local_netib{{/str}}</p>{{/hasgroups}}
+{{#iswhatif}}
+<div class="nb-actions nb-calcbar">
+    <button class="btn btn-primary">{{#str}}whatif_calculate, local_netib{{/str}}</button>
+    <a class="btn btn-outline-primary" href="{{whatifurl}}">{{#str}}whatif_reset, local_netib{{/str}}</a>
+    <a href="{{url}}">{{#str}}whatif_close, local_netib{{/str}}</a>
+</div>
+</form>
+{{/iswhatif}}
+{{#contacturl}}<p><a href="{{contacturl}}">{{#str}}askgrade, local_netib{{/str}}</a></p>{{/contacturl}}
+{{#nowhatif}}<p class="nb-muted nb-small">{{#str}}whatif_unavailable, local_netib{{/str}}</p>{{/nowhatif}}
+{{/isbusy}}

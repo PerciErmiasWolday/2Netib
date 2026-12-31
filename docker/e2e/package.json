@@ -1,0 +1,7 @@
+{
+  "name": "netib-e2e",
+  "private": true,
+  "description": "2Netib browser check. Drives the locally installed Google Chrome against the demonstration school.",
+  "scripts": { "test": "node workflow.js" },
+  "dependencies": { "playwright-core": "^1.50.0" }
+}

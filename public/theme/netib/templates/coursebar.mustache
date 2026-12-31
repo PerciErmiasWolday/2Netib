@@ -1,0 +1,36 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template theme_netib/coursebar
+
+    Name and menu of the course that the page belongs to. On a phone the menu opens under the name.
+
+    Context variables required for this template:
+    * see local_netib\output\course_menu
+
+    Example context (json):
+    {"name": "Grade 9 Mathematics", "section": "Section 9A", "homeurl": "#", "current": "Lessons", "items": [{"text": "Home", "url": "#", "iscurrent": false}]}
+}}
+<section class="nb-course" aria-label="{{name}}">
+    {{#roleswitched}}<form class="nb-course-role" method="post" action="{{url}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><span>{{text}}</span> <button class="btn btn-sm">{{#str}}backtomyrole, local_netib{{/str}}</button></form>{{/roleswitched}}
+    <div class="nb-course-bar">
+        <p class="nb-course-name"><a href="{{homeurl}}">{{name}}</a>{{#section}} <span>{{section}}</span>{{/section}}</p>
+        <button type="button" class="nb-course-toggle" aria-expanded="false" aria-controls="nb-course-menu" hidden><span class="nb-hidden">{{#str}}coursemenu, local_netib{{/str}}: </span>{{current}}</button>
+        <nav class="nb-course-menu" id="nb-course-menu" aria-label="{{#str}}coursemenu, local_netib{{/str}}">
+            <ul>{{#items}}<li><a href="{{url}}"{{#iscurrent}} aria-current="page"{{/iscurrent}}>{{text}}</a></li>{{/items}}</ul>
+        </nav>
+        <script>
+        (function(bar) {
+            // Runs before the page is drawn, so that the menu does not close in front of the reader. Without scripts it stays open.
+            var button = bar.querySelector('.nb-course-toggle');
+            bar.classList.add('nb-course-closable');
+            button.hidden = false;
+            button.addEventListener('click', function() {
+                button.setAttribute('aria-expanded', String(bar.classList.toggle('nb-course-open')));
+            });
+        })(document.currentScript.parentNode);
+        </script>
+    </div>
+</section>

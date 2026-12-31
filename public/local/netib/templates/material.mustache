@@ -1,0 +1,39 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/material
+
+    Form for a text lesson, a file or a link.
+
+    Context variables required for this template:
+    * see material.php
+
+    Example context (json):
+    {"title": "New text lesson", "action": "#", "istext": true, "isplain": true, "units": [], "backurl": "#", "fullurl": "#"}
+}}
+<div class="nb-narrow">
+<a class="nb-back" href="{{backurl}}">{{#str}}managecontent, local_netib{{/str}}</a>
+<header class="nb-head"><h1>{{title}}</h1></header>
+{{#haserrors}}<div class="nb-notice nb-notice-error" role="alert"><h2>{{#str}}checkform, local_netib{{/str}}</h2><ul>{{#errors}}<li><a href="#nb-{{field}}">{{message}}</a></li>{{/errors}}</ul></div>{{/haserrors}}
+<form method="post" enctype="multipart/form-data" action="{{action}}" data-guard="1">
+    <input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="draftid" value="{{draftid}}">
+    {{#isfile}}
+    <div class="nb-field" id="nb-files">
+        <label for="nb-file">{{#str}}materialfiles, local_netib{{/str}}</label>
+        {{#hasfiles}}<ul class="nb-list">{{#files}}<li class="nb-row"><span class="nb-row-main">{{name}} <span class="nb-muted nb-small">{{size}}</span></span><label class="nb-choice"><input type="checkbox" name="removefiles[]" value="{{name}}"> {{#str}}act_remove, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></label></li>{{/files}}</ul>{{/hasfiles}}
+        <input type="file" id="nb-file" name="files[]" multiple>
+        <p class="nb-hint">{{#str}}materialfileshint, local_netib{{/str}}</p>
+    </div>
+    {{/isfile}}
+    {{#islink}}<div class="nb-field"><label for="nb-address">{{#str}}materialaddress, local_netib{{/str}}</label><input type="text" inputmode="url" id="nb-address" name="address" value="{{address}}" placeholder="https://" required{{#error.address}} aria-invalid="true"{{/error.address}}></div>{{/islink}}
+    <div class="nb-field"><label for="nb-name">{{#str}}homeworktitle, local_netib{{/str}}</label><input type="text" id="nb-name" name="name" value="{{name}}" maxlength="255"{{^isfile}} required{{/isfile}}{{#error.name}} aria-invalid="true"{{/error.name}}>{{#isfile}}<p class="nb-hint">{{#str}}materialnamehint, local_netib{{/str}}</p>{{/isfile}}</div>
+    {{#istext}}<div class="nb-field"><label for="nb-text">{{#str}}lessontext, local_netib{{/str}}</label>{{#isplain}}<textarea id="nb-text" name="text" rows="14"{{#error.text}} aria-invalid="true"{{/error.text}}>{{text}}</textarea><p class="nb-hint">{{#str}}lessontexthint, local_netib{{/str}} <a href="{{fullurl}}">{{#str}}fulleditor, local_netib{{/str}}</a></p>{{/isplain}}{{^isplain}}<p class="nb-hint">{{#str}}formattedlesson, local_netib{{/str}} <a href="{{fullurl}}">{{#str}}fulleditor, local_netib{{/str}}</a></p>{{/isplain}}</div>{{/istext}}
+    <div class="nb-field"><label for="nb-description">{{#str}}materialdescription, local_netib{{/str}}</label><textarea id="nb-description" name="description" rows="3">{{description}}</textarea></div>
+    <div class="nb-field"><label for="nb-unit">{{#str}}unit, local_netib{{/str}}</label><select id="nb-unit" name="unit">{{#units}}<option value="{{number}}"{{#ischosen}} selected{{/ischosen}}>{{name}}</option>{{/units}}</select></div>
+    {{#cantrack}}<div class="nb-field"><label for="nb-tracking">{{#str}}tracking, local_netib{{/str}}</label><select id="nb-tracking" name="tracking">{{#tracking}}<option value="{{value}}"{{#ischosen}} selected{{/ischosen}}>{{label}}</option>{{/tracking}}</select></div>{{/cantrack}}
+    <div class="nb-actions"><button class="btn btn-primary" name="action" value="publish">{{#ispublished}}{{#str}}savechanges, moodle{{/str}}{{/ispublished}}{{^ispublished}}{{#str}}publish, local_netib{{/str}}{{/ispublished}}</button><button class="btn" name="action" value="hide">{{#ispublished}}{{#str}}saveandhide, local_netib{{/str}}{{/ispublished}}{{^ispublished}}{{#str}}saveunpublished, local_netib{{/str}}{{/ispublished}}</button><a href="{{backurl}}">{{#str}}cancel, moodle{{/str}}</a></div>
+    <p class="nb-hint"><a href="{{fullurl}}">{{#str}}fullmaterialform, local_netib{{/str}}</a></p>
+</form>
+</div>

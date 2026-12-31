@@ -1,0 +1,19 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/resources
+
+    Everything to read or download in a course.
+
+    Context variables required for this template:
+    * see resources.php
+
+    Example context (json):
+    {"id": 1, "hasunits": false}
+}}
+<header class="nb-head nb-head-row"><h1>{{#str}}resources, local_netib{{/str}}</h1>{{#addurl}}<a class="btn" href="{{addurl}}">{{#str}}tool_upload, local_netib{{/str}}</a>{{/addurl}}</header>
+<form class="nb-filters" method="get" action=""><input type="hidden" name="id" value="{{id}}"><div><label for="nb-q">{{#str}}searchtitle, local_netib{{/str}}</label><input id="nb-q" type="search" name="q" value="{{search}}"></div><button class="btn">{{#str}}applyfilters, local_netib{{/str}}</button></form>
+{{#units}}<section class="nb-section"><h2>{{name}}</h2><ul class="nb-list">{{#items}}{{> local_netib/course_row }}{{/items}}</ul></section>{{/units}}
+{{^hasunits}}<p class="nb-empty">{{#str}}noresources, local_netib{{/str}}</p>{{/hasunits}}

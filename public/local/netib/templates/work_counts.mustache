@@ -1,0 +1,16 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/work_counts
+
+    Links to work that was not handed in.
+
+    Context variables required for this template:
+    * see local_netib\output\grades::export_counts
+
+    Example context (json):
+    {"missing": [{"label": "1 overdue", "url": "#", "isurgent": true}]}
+}}
+<div class="nb-row-meta">{{#missing}}<span>{{#isurgent}}<a class="nb-urgent" href="{{url}}">{{label}}</a>{{/isurgent}}{{^isurgent}}<a href="{{url}}">{{label}}</a>{{/isurgent}}</span>{{/missing}}</div>

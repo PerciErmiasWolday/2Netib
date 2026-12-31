@@ -1,0 +1,31 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/courses_list
+
+    Courses in groups, with search and favourites.
+
+    Context variables required for this template:
+    * see local_netib\output\courses
+
+    Example context (json):
+    {"level": 2, "groups": [{"title": "Grade 9", "courses": [{"id": 3, "name": "Mathematics", "url": "#"}]}], "allurl": "#"}
+}}
+{{#issearchable}}<form class="nb-filters nb-courses-search" method="get" action="{{allurl}}"><div><label for="nb-courses-q">{{#str}}searchcourses, local_netib{{/str}}</label><input id="nb-courses-q" type="search" name="q" value="{{search}}"></div><button class="btn">{{#str}}applyfilters, local_netib{{/str}}</button></form>{{/issearchable}}
+{{#isempty}}<p class="nb-empty">{{#str}}nocourses, local_netib{{/str}}</p>{{/isempty}}
+{{^isempty}}{{^hasgroups}}<p class="nb-empty">{{#str}}nocoursematches, local_netib{{/str}}</p>{{/hasgroups}}{{/isempty}}
+{{#groups}}
+<section class="nb-section">
+    <h{{level}} class="nb-group">{{title}}</h{{level}}>
+    <ul class="nb-list">
+        {{#courses}}
+        <li class="nb-row" data-course="{{name}} {{code}} {{sections}} {{term}}">
+            <div class="nb-row-main"><a class="nb-row-title" href="{{url}}"{{#iscurrent}} aria-current="true"{{/iscurrent}}>{{name}}</a><div class="nb-row-meta"><span>{{code}}</span>{{#sections}}<span>{{sections}}</span>{{/sections}}{{#ishidden}}<span>{{#str}}hiddenfromstudents, local_netib{{/str}}</span>{{/ishidden}}</div></div>
+            {{#isenrolled}}<form method="post" action="{{allurl}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="on" value="{{nextfavourite}}"><button class="nb-icon nb-star" name="favourite" value="{{id}}" aria-pressed="{{#isfavourite}}true{{/isfavourite}}{{^isfavourite}}false{{/isfavourite}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.5 5.2 5.7.8-4.1 4 1 5.7L12 17l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><span class="nb-hidden">{{#str}}favourite, local_netib{{/str}}: {{name}}</span></button></form>{{/isenrolled}}
+        </li>
+        {{/courses}}
+    </ul>
+</section>
+{{/groups}}

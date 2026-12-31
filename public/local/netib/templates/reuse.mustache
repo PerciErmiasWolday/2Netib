@@ -1,0 +1,32 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/reuse
+
+    Material of other courses to use again.
+
+    Context variables required for this template:
+    * see reuse.php
+
+    Example context (json):
+    {"id": 1, "unitname": "Sets", "hassources": false, "backurl": "#", "importurl": "#"}
+}}
+<div class="nb-narrow">
+<a class="nb-back" href="{{backurl}}">{{#str}}managecontent, local_netib{{/str}}</a>
+<header class="nb-head"><h1>{{#str}}reusematerial, local_netib{{/str}}</h1><p>{{#str}}reuseinto, local_netib, {{unitname}}{{/str}}</p></header>
+{{^hassources}}<p class="nb-empty">{{#str}}nosources, local_netib{{/str}}</p>{{/hassources}}
+{{#hassources}}
+<form class="nb-filters" method="get" action=""><input type="hidden" name="id" value="{{id}}"><input type="hidden" name="unit" value="{{unit}}"><div><label for="nb-from">{{#str}}takefrom, local_netib{{/str}}</label><select id="nb-from" name="from">{{#sources}}<option value="{{id}}"{{#isselected}} selected{{/isselected}}>{{name}}</option>{{/sources}}</select></div><button class="btn">{{#str}}applyfilters, local_netib{{/str}}</button></form>
+{{#isempty}}<p class="nb-empty">{{#str}}nothingtoreuse, local_netib{{/str}}</p>{{/isempty}}
+{{#hasitems}}
+<form method="post" action="reuse.php?id={{id}}&amp;unit={{unit}}&amp;from={{from}}"><input type="hidden" name="sesskey" value="{{sesskey}}">
+    <ul class="nb-list nb-section">{{#items}}<li class="nb-row"><label class="nb-choice"><input type="checkbox" name="items[]" value="{{id}}"> <span>{{name}} <span class="nb-muted nb-small">{{type}}</span></span></label></li>{{/items}}</ul>
+    <p class="nb-hint">{{#str}}reusehint, local_netib{{/str}}</p>
+    <button class="btn btn-primary">{{#str}}copyhere, local_netib{{/str}}</button>
+</form>
+{{/hasitems}}
+{{/hassources}}
+<p class="nb-hint"><a href="{{importurl}}">{{#str}}fullimport, local_netib{{/str}}</a></p>
+</div>

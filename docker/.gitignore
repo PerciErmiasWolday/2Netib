@@ -1,0 +1,4 @@
+.env
+backups/
+screenshots/
+node_modules/

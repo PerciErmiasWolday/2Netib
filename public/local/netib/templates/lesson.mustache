@@ -1,0 +1,64 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/lesson
+
+    One lesson: a text, files or a link.
+
+    Context variables required for this template:
+    * see local_netib\output\lesson
+
+    Example context (json):
+    {"name": "Sets", "type": "Text lesson", "content": "<p>A set is…</p>"}
+}}
+<article class="nb-lesson">
+{{#steps}}<a class="nb-back" href="{{uniturl}}">{{unit}}</a>{{/steps}}
+<header class="nb-head nb-head-row">
+    <div>
+        <h1>{{name}}</h1>
+        <p>{{type}}{{#ishidden}} · {{#str}}hiddenfromstudents, local_netib{{/str}}{{/ishidden}}</p>
+    </div>
+    <div class="nb-actions">
+        {{#status}}<span class="nb-status nb-status-{{style}}">{{label}}</span>{{/status}}
+        {{#editurl}}<a class="btn" href="{{editurl}}">{{#str}}edit, local_netib{{/str}}</a>{{/editurl}}
+    </div>
+</header>
+{{#intro}}<div class="nb-rich nb-section">{{{intro}}}</div>{{/intro}}
+{{#content}}<div class="nb-rich nb-reading nb-section">{{{content}}}</div>{{/content}}
+{{#nofiles}}<p class="nb-empty">{{#str}}filemissing, local_netib{{/str}}</p>{{/nofiles}}
+{{#hasfiles}}
+<div class="nb-section">
+    {{#files}}
+    {{#isimage}}<figure class="nb-figure"><img src="{{url}}" alt="{{name}}"></figure>{{/isimage}}
+    {{#isvideo}}<video class="nb-media" controls preload="none"><source src="{{url}}" type="{{mimetype}}"></video>{{/isvideo}}
+    {{#isaudio}}<audio class="nb-media" controls preload="none"><source src="{{url}}" type="{{mimetype}}"></audio>{{/isaudio}}
+    <div class="nb-panel nb-file">
+        <div class="nb-row-main"><span class="nb-row-title">{{name}}</span><div class="nb-row-meta"><span>{{type}}</span><span>{{size}}</span></div></div>
+        <div class="nb-actions">
+            {{#ispdf}}<button type="button" class="btn" data-pdf="{{url}}" data-name="{{name}}" hidden>{{#str}}showhere, local_netib{{/str}}</button>{{/ispdf}}
+            <a class="btn" href="{{url}}">{{#str}}openfile, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></a>
+            <a class="btn btn-primary" href="{{downloadurl}}">{{#str}}download, moodle{{/str}}<span class="nb-hidden">: {{name}}</span></a>
+        </div>
+    </div>
+    {{/files}}
+</div>
+{{/hasfiles}}
+{{#link}}<div class="nb-panel nb-file nb-section"><div class="nb-row-main"><span class="nb-row-title">{{host}}</span><p class="nb-muted nb-small">{{#str}}externalnotice, local_netib{{/str}}</p></div><a class="btn btn-primary" href="{{url}}" rel="noopener noreferrer" target="_blank">{{#str}}openlink, local_netib{{/str}}<span class="nb-hidden"> {{#str}}newwindow, local_netib{{/str}}</span></a></div>{{/link}}
+{{#badlink}}<p class="nb-empty">{{#str}}linkbroken, local_netib{{/str}}</p>{{/badlink}}
+{{#ismanual}}
+<form class="nb-section" method="post" action="lesson.php?id={{cmid}}">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <button class="btn{{^isdone}} btn-primary{{/isdone}}" name="done" value="{{#isdone}}0{{/isdone}}{{^isdone}}1{{/isdone}}">{{#isdone}}{{#str}}marknotdone, local_netib{{/str}}{{/isdone}}{{^isdone}}{{#str}}markdone, local_netib{{/str}}{{/isdone}}</button>
+</form>
+{{/ismanual}}
+{{#hasrelated}}
+<section class="nb-section">
+    <h2>{{#str}}relatedwork, local_netib{{/str}}</h2>
+    <ul class="nb-list">{{#related}}{{> local_netib/course_row }}{{/related}}</ul>
+</section>
+{{/hasrelated}}
+{{#contacturl}}<p class="nb-section"><a href="{{contacturl}}">{{#str}}askabout, local_netib{{/str}}</a></p>{{/contacturl}}
+{{#steps}}{{> local_netib/steps }}{{/steps}}
+</article>

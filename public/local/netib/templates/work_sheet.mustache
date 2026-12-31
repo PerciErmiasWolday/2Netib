@@ -1,0 +1,30 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/work_sheet
+
+    One page or document that is being handed in. Its place in the list is its place in the work.
+
+    Context variables required for this template:
+    * see local_netib\output\work::export_form
+
+    Example context (json):
+    {"name": "01-page.jpg", "label": "Page 1", "isimage": true, "url": "#", "thumb": "#"}
+}}
+<li class="nb-sheet" data-state="saved" data-name="{{name}}"{{#hash}} data-hash="{{hash}}"{{/hash}}{{#isimage}} data-image="{{url}}"{{/isimage}}>
+    <input type="hidden" name="order[]" value="{{name}}">
+    <button type="button" class="nb-sheet-view" data-act="view">{{#thumb}}<img src="{{thumb}}" alt="">{{/thumb}}{{^thumb}}<span class="nb-filetype">{{type}}</span>{{/thumb}}<span class="nb-hidden">{{#str}}act_view, local_netib{{/str}}</span></button>
+    <div class="nb-sheet-label">{{label}}</div>
+    <div class="nb-sheet-state"></div>
+    <progress max="100" value="0" hidden></progress>
+    <label class="nb-nojs nb-choice"><input type="checkbox" name="remove[]" value="{{name}}"> {{#str}}act_remove, local_netib{{/str}}</label>
+    <div class="nb-sheet-tools nb-js">
+        <button type="button" class="nb-icon" data-act="earlier" title="{{#str}}act_earlier, local_netib{{/str}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="nb-hidden">{{#str}}act_earlier, local_netib{{/str}}</span></button>
+        <button type="button" class="nb-icon" data-act="later" title="{{#str}}act_later, local_netib{{/str}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span class="nb-hidden">{{#str}}act_later, local_netib{{/str}}</span></button>
+        <button type="button" class="nb-icon" data-act="rotate" title="{{#str}}act_rotate, local_netib{{/str}}"{{^isimage}} hidden{{/isimage}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 3v5h-5"/></svg><span class="nb-hidden">{{#str}}act_rotate, local_netib{{/str}}</span></button>
+        <button type="button" class="nb-icon" data-act="remove" title="{{#str}}act_remove, local_netib{{/str}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg><span class="nb-hidden">{{#str}}act_remove, local_netib{{/str}}</span></button>
+    </div>
+    <button type="button" class="btn btn-sm nb-retry" data-act="retry" hidden>{{#str}}act_retry, local_netib{{/str}}</button>
+</li>

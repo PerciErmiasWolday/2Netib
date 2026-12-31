@@ -1,0 +1,56 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/dashboard_teacher
+
+    What a teacher needs to act on.
+
+    Context variables required for this template:
+    * see local_netib\output\dashboard::export_teacher
+
+    Example context (json):
+    {"hastograde": false, "homeworkurl": "#", "assignmentsurl": "#", "courses": [], "hasmissing": false}
+}}
+<section class="nb-section">
+    <div class="nb-section-head">
+        <h2>{{#str}}tograde, local_netib{{/str}}{{#hastograde}} <span class="nb-count">{{togradecount}}</span>{{/hastograde}}</h2>
+        <a href="{{assignmentsurl}}">{{#str}}viewallassignments, local_netib{{/str}}</a>
+    </div>
+    {{#hastograde}}<ul class="nb-list">{{#tograde}}{{> local_netib/teacher_item }}{{/tograde}}</ul>{{/hastograde}}
+    {{^hastograde}}<p class="nb-empty">{{#str}}nothingtogradeyet, local_netib{{/str}}</p>{{/hastograde}}
+</section>
+<section class="nb-section">
+    <h2>{{#str}}mycourses, local_netib{{/str}}</h2>
+    <ul class="nb-list">
+        {{#courses}}
+        <li class="nb-row nb-row-stack">
+            <div class="nb-row-main">
+                <a class="nb-row-title" href="{{url}}">{{name}}</a>
+                <div class="nb-row-meta"><span>{{sections}}</span><span>{{students}}</span></div>
+            </div>
+            <div class="nb-row-side">
+                {{#gradebookurl}}<a href="{{gradebookurl}}">{{#str}}gradebook, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></a>{{/gradebookurl}}
+                {{#homeworkurl}}<a class="btn btn-outline-primary btn-sm" href="{{homeworkurl}}">{{#str}}newhomework, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></a>{{/homeworkurl}}
+            </div>
+        </li>
+        {{/courses}}
+    </ul>
+</section>
+{{#hasmissing}}
+<section class="nb-section">
+    <h2>{{#str}}missingwork, local_netib{{/str}}</h2>
+    <ul class="nb-list">
+        {{#missing}}
+        <li class="nb-row">
+            <div class="nb-row-main">
+                <a class="nb-row-title" href="{{missingurl}}">{{name}}</a>
+                <div class="nb-row-meta"><span>{{coursename}}</span><span>{{scope}}</span>{{#due}}<span>{{due}}</span>{{/due}}</div>
+            </div>
+            <div class="nb-row-side"><span class="nb-status nb-status-urgent">{{missing}}</span></div>
+        </li>
+        {{/missing}}
+    </ul>
+</section>
+{{/hasmissing}}

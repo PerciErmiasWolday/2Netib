@@ -1,0 +1,17 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/courses
+
+    The courses of the reader.
+
+    Context variables required for this template:
+    * see local_netib\output\courses
+
+    Example context (json):
+    {"groups": [], "isempty": true}
+}}
+<header class="nb-head"><h1>{{#str}}courses{{/str}}</h1></header>
+{{> local_netib/courses_list }}

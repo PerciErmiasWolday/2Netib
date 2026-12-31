@@ -1,0 +1,29 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template core/login_layout
+
+    2Netib's login frame: one column, the brand, the core login form, and where to get help.
+
+    Context variables required for this template:
+    * output - The core renderer.
+
+    Example context (json):
+    {
+        "output": { "main_content": "<p>Form</p>" }
+    }
+}}
+<div id="page-content" class="netib-login">
+    <div id="region-main" class="netib-login-box">
+        <div class="netib-login-brand">
+            <span class="netib-mark" aria-hidden="true"></span>
+            <div><strong>2Netib</strong><p>{{#str}}tagline, theme_netib{{/str}}</p></div>
+        </div>
+        <div class="login-container">
+            {{{ output.main_content }}}
+        </div>
+        <p class="netib-login-help">{{#str}}loginhelp, theme_netib{{/str}}</p>
+    </div>
+</div>

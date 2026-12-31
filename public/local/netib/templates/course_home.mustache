@@ -1,0 +1,98 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/course_home
+
+    The home page of a course.
+
+    Context variables required for this template:
+    * see local_netib\output\course_home
+
+    Example context (json):
+    {"name": "Grade 9 Mathematics", "teachers": "Abebe Tadesse", "isstaff": false, "hastodo": false}
+}}
+<header class="nb-head nb-head-row">
+    <div>
+        <h1>{{name}}</h1>
+        <p>{{#teachers}}{{teachers}}{{/teachers}}{{#isstaff}}{{#section}} · {{section}}{{/section}}{{/isstaff}}{{#studentcount}} · {{studentcount}}{{/studentcount}}</p>
+    </div>
+    {{#contacturl}}<a class="btn" href="{{contacturl}}">{{#str}}contactteacher, local_netib{{/str}}</a>{{/contacturl}}
+    {{#previewurl}}{{> local_netib/student_view }}{{/previewurl}}
+</header>
+{{#ishidden}}<p class="nb-notice">{{#str}}coursehidden, local_netib{{/str}}</p>{{/ishidden}}
+<div class="nb-columns nb-columns-aside">
+<div>
+    {{^isstaff}}
+    {{#continue}}
+    <section class="nb-panel nb-section nb-continue">
+        <div>
+            <h2>{{#isstarted}}{{#str}}continuelearning, local_netib{{/str}}{{/isstarted}}{{^isstarted}}{{#str}}startlearning, local_netib{{/str}}{{/isstarted}}</h2>
+            <p><a class="nb-row-title" href="{{url}}">{{name}}</a><br><span class="nb-muted nb-small">{{unit}} · {{type}}</span></p>
+        </div>
+        <a class="btn btn-primary" href="{{url}}">{{#isstarted}}{{#str}}continue, local_netib{{/str}}{{/isstarted}}{{^isstarted}}{{#str}}start, local_netib{{/str}}{{/isstarted}}<span class="nb-hidden">: {{name}}</span></a>
+    </section>
+    {{/continue}}
+    <section class="nb-section">
+        <div class="nb-section-head"><h2>{{#str}}upcominghomework, local_netib{{/str}}{{#hastodo}} <span class="nb-count">{{todocount}}</span>{{/hastodo}}</h2><a href="{{assignmentsurl}}">{{#str}}seeall, local_netib{{/str}}<span class="nb-hidden">: {{#str}}courseassignments, local_netib{{/str}}</span></a></div>
+        {{#hastodo}}<ul class="nb-list">{{#todo}}{{> local_netib/student_item }}{{/todo}}</ul>{{/hastodo}}
+        {{^hastodo}}<p class="nb-empty">{{#str}}nohomework, local_netib{{/str}}</p>{{/hastodo}}
+    </section>
+    {{/isstaff}}
+    {{#isstaff}}
+    {{#cangrade}}
+    <section class="nb-section">
+        <div class="nb-section-head"><h2>{{#str}}tograde, local_netib{{/str}}</h2><a href="{{assignmentsurl}}">{{#str}}seeall, local_netib{{/str}}<span class="nb-hidden">: {{#str}}courseassignments, local_netib{{/str}}</span></a></div>
+        {{#haswaiting}}<ul class="nb-list">{{#waiting}}{{> local_netib/teacher_item }}{{/waiting}}</ul>{{/haswaiting}}
+        {{^haswaiting}}<p class="nb-empty">{{#str}}nothingtogradeyet, local_netib{{/str}}</p>{{/haswaiting}}
+    </section>
+    {{/cangrade}}
+    {{/isstaff}}
+    {{#current}}
+    <section class="nb-section" id="nb-current">
+        <div class="nb-section-head"><h2>{{#str}}currentunit, local_netib{{/str}}: {{name}}</h2><a href="{{lessonsurl}}">{{#str}}alllessons, local_netib{{/str}}</a></div>
+        {{#progress}}<p class="nb-muted nb-small">{{progress}}</p>{{/progress}}
+        {{#summary}}<div class="nb-rich nb-section-text">{{{summary}}}</div>{{/summary}}
+        {{#hasitems}}<ul class="nb-list">{{#items}}{{> local_netib/course_row }}{{/items}}</ul>{{/hasitems}}
+        {{^hasitems}}<p class="nb-empty">{{#str}}emptyunit, local_netib{{/str}}</p>{{/hasitems}}
+    </section>
+    {{/current}}
+    {{^current}}<p class="nb-empty">{{#str}}nolessons, local_netib{{/str}}</p>{{/current}}
+    {{#feedback.hasrows}}
+    <section class="nb-section">
+        <h2>{{#str}}recentfeedback, local_netib{{/str}}</h2>
+        <ul class="nb-list">
+            {{#feedback.rows}}<li class="nb-row"><div class="nb-row-main"><a class="nb-row-title" href="{{url}}">{{name}}</a><div class="nb-row-meta">{{#isquiz}}<span>{{#str}}quiz, local_netib{{/str}}</span>{{/isquiz}}<span>{{when}}</span></div></div><div class="nb-row-side"><span class="nb-score">{{grade}}</span></div></li>{{/feedback.rows}}
+        </ul>
+    </section>
+    {{/feedback.hasrows}}
+</div>
+<div>
+    {{#isstaff}}
+    <nav class="nb-section" aria-labelledby="nb-tools-title">
+        <h2 id="nb-tools-title">{{#str}}teachingtools, local_netib{{/str}}</h2>
+        <ul class="nb-list nb-links">{{#tools}}<li><a href="{{url}}">{{label}}</a></li>{{/tools}}</ul>
+    </nav>
+    {{/isstaff}}
+    {{#hasannouncements}}
+    <section class="nb-section">
+        <div class="nb-section-head"><h2>{{#str}}announcements, local_netib{{/str}}</h2><a href="{{announcementsurl}}">{{#str}}seeall, local_netib{{/str}}<span class="nb-hidden">: {{#str}}courseannouncements, local_netib{{/str}}</span></a></div>
+        <ul class="nb-list">{{#announcements}}{{> local_netib/announcement_row }}{{/announcements}}</ul>
+    </section>
+    {{/hasannouncements}}
+    {{#hasquizzes}}
+    <section class="nb-section">
+        <div class="nb-section-head"><h2>{{#str}}upcomingquizzes, local_netib{{/str}}</h2><a href="{{quizzesurl}}">{{#str}}seeall, local_netib{{/str}}<span class="nb-hidden">: {{#str}}coursequizzes, local_netib{{/str}}</span></a></div>
+        <ul class="nb-list">{{#quizzes}}<li class="nb-row"><div class="nb-row-main"><a class="nb-row-title" href="{{url}}">{{name}}</a><div class="nb-row-meta">{{moment}}</div></div></li>{{/quizzes}}</ul>
+    </section>
+    {{/hasquizzes}}
+    {{#progress}}<section class="nb-section"><h2>{{#str}}yourprogress, local_netib{{/str}}</h2>{{> local_netib/progress_bar }}</section>{{/progress}}
+    {{#hasimportant}}
+    <section class="nb-section">
+        <h2>{{#str}}importantresources, local_netib{{/str}}</h2>
+        <ul class="nb-list">{{#important}}<li class="nb-row"><div class="nb-row-main"><a class="nb-row-title" href="{{url}}">{{name}}</a><div class="nb-row-meta">{{type}}</div></div></li>{{/important}}</ul>
+    </section>
+    {{/hasimportant}}
+</div>
+</div>

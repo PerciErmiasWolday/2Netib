@@ -1,0 +1,29 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/feedback
+
+    What the teacher answered: score, comment, rubric and files.
+
+    Context variables required for this template:
+    * see local_netib\output\attempt_presenter::feedback
+
+    Example context (json):
+    {"score": "17 / 20", "comment": "<p>Good work.</p>", "hasrubric": false, "hasfiles": false}
+}}
+{{#score}}<p class="nb-result"><strong>{{score}}</strong></p>{{/score}}
+{{#comment}}<div class="nb-rich">{{{comment}}}</div>{{/comment}}
+{{#hasrubric}}
+<dl class="nb-criteria">
+    {{#rubric}}
+    <div>
+        <dt>{{description}}</dt>
+        <dd>{{#chosen}}{{definition}}{{#score}} <span class="nb-score">({{score}})</span>{{/score}}{{/chosen}}{{^chosen}}–{{/chosen}}{{#remark}}<br><span class="nb-muted">{{remark}}</span>{{/remark}}</dd>
+    </div>
+    {{/rubric}}
+</dl>
+{{/hasrubric}}
+{{#otherresult}}<div class="nb-rich nb-scroll">{{{otherresult}}}</div>{{/otherresult}}
+{{#hasfiles}}<h3 class="nb-group">{{#str}}feedbackfiles, local_netib{{/str}}</h3>{{> local_netib/files }}{{/hasfiles}}

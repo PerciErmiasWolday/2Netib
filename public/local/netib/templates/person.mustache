@@ -1,0 +1,16 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/person
+
+    One person in a list.
+
+    Context variables required for this template:
+    * see people.php
+
+    Example context (json):
+    {"name": "Hanna Tesfaye", "url": "#", "sections": "Section 9A"}
+}}
+<li class="nb-row"><div class="nb-row-main"><a class="nb-row-title" href="{{url}}">{{name}}</a>{{#sections}}<div class="nb-row-meta">{{sections}}</div>{{/sections}}</div>{{#contacturl}}<div class="nb-row-side"><a class="btn btn-sm" href="{{contacturl}}">{{#str}}write, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></a></div>{{/contacturl}}</li>

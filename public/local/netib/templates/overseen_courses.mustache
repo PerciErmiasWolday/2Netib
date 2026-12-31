@@ -1,0 +1,33 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/overseen_courses
+
+    Courses that a department head, administrator or person responsible for teaching appointments can follow without teaching them.
+
+    Context variables required for this template:
+    * see local_netib\output\dashboard::export_overseen
+
+    Example context (json):
+    {"overseen": [{"name": "Mathematics Grade 9", "url": "#", "students": "100 students", "details": ["4 class sections", "Abebe Tadesse"], "gradebookurl": "#", "exporturl": "#", "peopleurl": ""}]}
+}}
+<section class="nb-section">
+    <h2>{{#str}}courses{{/str}}</h2>
+    <ul class="nb-list">
+        {{#overseen}}
+        <li class="nb-row nb-row-stack">
+            <div class="nb-row-main">
+                <a class="nb-row-title" href="{{url}}">{{name}}</a>
+                <div class="nb-row-meta"><span>{{students}}</span>{{#details}}<span>{{.}}</span>{{/details}}</div>
+            </div>
+            <div class="nb-row-side">
+                {{#peopleurl}}<a href="{{peopleurl}}">{{#str}}appointteachers, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></a>{{/peopleurl}}
+                {{#gradebookurl}}<a href="{{gradebookurl}}">{{#str}}gradebook, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></a>{{/gradebookurl}}
+                {{#exporturl}}<a href="{{exporturl}}">{{#str}}exportgrades, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></a>{{/exporturl}}
+            </div>
+        </li>
+        {{/overseen}}
+    </ul>
+</section>

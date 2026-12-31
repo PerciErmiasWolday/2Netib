@@ -1,0 +1,47 @@
+{{!
+    @template theme_netib/light_login
+
+    The login page without Moodle's scripts and full stylesheet. The form itself is Moodle's.
+
+    Example context (json):
+    {
+        "title": "Log in",
+        "csshref": "#",
+        "favicon": "#",
+        "maincontent": "<p>Form</p>",
+        "languages": [{"code": "am", "name": "አማርኛ", "url": "#", "iscurrent": false}],
+        "script": "#"
+    }
+}}
+{{{doctype}}}
+<html {{{htmlattributes}}}>
+<head>
+    <meta charset="utf-8">
+    <title>{{title}}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="{{favicon}}">
+    <link rel="stylesheet" href="{{csshref}}">
+    {{{additionalhead}}}
+</head>
+<body {{{bodyattributes}}}>
+{{{additionaltop}}}
+<main class="nb-login">
+    <div class="nb-login-brand">
+        <span class="nb-mark" aria-hidden="true"></span>
+        <div><strong>2Netib</strong><p>{{#str}}tagline, theme_netib{{/str}}</p></div>
+    </div>
+    {{#maintenance}}<div class="nb-notices" role="status">{{{maintenance}}}</div>{{/maintenance}}
+    {{{maincontent}}}
+    <div class="nb-login-help">
+        <p>{{#str}}loginhelp, theme_netib{{/str}}</p>
+        {{#haslanguages}}<ul class="nb-tabs" aria-label="{{#str}}language{{/str}}">{{#languages}}<li><a href="{{url}}" lang="{{code}}"{{#iscurrent}} aria-current="true"{{/iscurrent}}>{{name}}</a></li>{{/languages}}</ul>{{/haslanguages}}
+        <details><summary>{{#str}}cookiesnotice{{/str}}</summary>{{#str}}cookiesenabled_help_html{{/str}}</details>
+        {{{footerhtml}}}
+        <p>{{#str}}footer, theme_netib{{/str}}</p>
+    </div>
+</main>
+<script src="{{script}}" data-show="{{#str}}showpassword, theme_netib{{/str}}" data-cleaner="{{cleaner}}" defer></script>
+{{{additionalbottom}}}
+</body>
+</html>

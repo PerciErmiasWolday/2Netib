@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<libraries>
+  <library>
+    <location>fonts/noto-sans-ethiopic.woff2</location>
+    <name>Noto Sans Ethiopic</name>
+    <description>Ethiopic glyphs for Amharic and Tigrinya, matched to the Noto Sans that Boost uses.</description>
+    <version>v50</version>
+    <license>OFL</license>
+    <licenseversion>1.1</licenseversion>
+    <repository>https://github.com/notofonts/ethiopic</repository>
+    <copyrights>
+      <copyright>2022 The Noto Project Authors</copyright>
+    </copyrights>
+  </library>
+</libraries>

@@ -1,0 +1,18 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/attempt
+
+    One attempt as it was handed in.
+
+    Context variables required for this template:
+    * see local_netib\output\work::export_attempts
+
+    Example context (json):
+    {"number": 1, "time": "Fri 09 Jan, 08:00", "hasfiles": false, "answer": "<p>x = 5</p>"}
+}}
+{{#time}}<p class="nb-muted nb-small">{{#str}}attemptat, local_netib, { "number": {{number}}, "time": {{#quote}}{{time}}{{/quote}} }{{/str}}</p>{{/time}}
+{{#hasfiles}}{{> local_netib/files }}{{/hasfiles}}
+{{#answer}}<div class="nb-answer nb-rich">{{{answer}}}</div>{{/answer}}

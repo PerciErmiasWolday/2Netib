@@ -1,0 +1,50 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/announce
+
+    Form for an announcement.
+
+    Context variables required for this template:
+    * see announce.php
+
+    Example context (json):
+    {"id": 1, "subject": "", "audiences": [{"id": -1, "name": "Everyone in the course", "ischosen": true}], "listurl": "#"}
+}}
+<div class="nb-narrow">
+<header class="nb-head"><h1>{{#str}}newannouncement, local_netib{{/str}}</h1></header>
+{{#haserrors}}<div class="nb-notice nb-notice-error" role="alert"><h2>{{#str}}checkform, local_netib{{/str}}</h2><ul>{{#errors}}<li><a href="#nb-{{field}}">{{message}}</a></li>{{/errors}}</ul></div>{{/haserrors}}
+<form method="post" enctype="multipart/form-data" action="announce.php?id={{id}}" data-guard="1">
+    <input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="draftid" value="{{draftid}}">
+    <div class="nb-field">
+        <label for="nb-subject">{{#str}}homeworktitle, local_netib{{/str}}</label>
+        <input type="text" id="nb-subject" name="subject" value="{{subject}}" maxlength="255" required{{#error.subject}} aria-invalid="true"{{/error.subject}}>
+    </div>
+    <div class="nb-field">
+        <label for="nb-message">{{#str}}message, local_netib{{/str}}</label>
+        <textarea id="nb-message" name="message" rows="7" required{{#error.message}} aria-invalid="true"{{/error.message}}>{{message}}</textarea>
+    </div>
+    <div class="nb-field">
+        <label for="nb-audience">{{#str}}audience, local_netib{{/str}}</label>
+        <select id="nb-audience" name="audience">{{#audiences}}<option value="{{id}}"{{#ischosen}} selected{{/ischosen}}>{{name}}</option>{{/audiences}}</select>
+    </div>
+    {{#canattach}}
+    <div class="nb-field" id="nb-attachments">
+        <label for="nb-attach">{{#str}}attachments, local_netib{{/str}}</label>
+        {{#hasfiles}}<ul class="nb-list">{{#files}}<li class="nb-row"><span class="nb-row-main">{{name}} <span class="nb-muted nb-small">{{size}}</span></span><label class="nb-choice"><input type="checkbox" name="removefiles[]" value="{{name}}"> {{#str}}act_remove, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></label></li>{{/files}}</ul>{{/hasfiles}}
+        <input type="file" id="nb-attach" name="attachments[]" multiple>
+    </div>
+    {{/canattach}}
+    {{#canschedule}}
+    <fieldset class="nb-field" id="nb-starts">
+        <legend>{{#str}}whenpublished, local_netib{{/str}}</legend>
+        <label class="nb-choice"><input type="radio" name="later" value="0"{{^islater}} checked{{/islater}}> {{#str}}publishnow, local_netib{{/str}}</label>
+        <label class="nb-choice"><input type="radio" name="later" value="1"{{#islater}} checked{{/islater}}> {{#str}}publishlater, local_netib{{/str}}</label>
+        <div class="nb-later"><input type="date" name="startsdate" value="{{starts.date}}" aria-label="{{#str}}publishdate, local_netib{{/str}}"> <input type="time" name="startstime" value="{{starts.time}}" aria-label="{{#str}}publishtime, local_netib{{/str}}"></div>
+    </fieldset>
+    {{/canschedule}}
+    <div class="nb-actions"><button class="btn btn-primary">{{#str}}publish, local_netib{{/str}}</button><a href="{{listurl}}">{{#str}}cancel, moodle{{/str}}</a></div>
+</form>
+</div>

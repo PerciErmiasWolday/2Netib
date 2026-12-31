@@ -1,0 +1,28 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/contact_preview
+
+    A message and its recipients, before it is sent.
+
+    Context variables required for this template:
+    * see local_netib\output\contact::export_preview
+
+    Example context (json):
+    {"people": [{"id": 1, "name": "Hanna Tesfaye"}], "peoplecount": 1, "message": "Text", "sendlabel": "Send"}
+}}
+<div class="nb-narrow">
+<header class="nb-head"><h1>{{#str}}checkmessage, local_netib{{/str}}</h1></header>
+<form method="post" action="contact.php">
+    {{> local_netib/contact_fields }}
+    <input type="hidden" name="chosensent" value="1"><input type="hidden" name="token" value="{{token}}"><input type="hidden" name="subject" value="{{subject}}"><input type="hidden" name="text" value="{{text}}">
+    <section class="nb-section"><h2>{{#str}}recipients, local_netib{{/str}} <span class="nb-count">{{peoplecount}}</span></h2>
+        {{#ismany}}<p class="nb-muted nb-small">{{#str}}privatehint, local_netib{{/str}}</p>{{/ismany}}
+        <ul class="nb-names">{{#people}}<li>{{name}}<input type="hidden" name="to_ids[]" value="{{id}}"></li>{{/people}}</ul>
+    </section>
+    <section class="nb-section"><h2>{{#str}}message, local_netib{{/str}}</h2><div class="nb-panel nb-pre">{{message}}</div></section>
+    <div class="nb-actions"><button class="btn btn-primary" name="action" value="send">{{sendlabel}}</button><button class="btn" name="action" value="change">{{#str}}changemessage, local_netib{{/str}}</button></div>
+</form>
+</div>

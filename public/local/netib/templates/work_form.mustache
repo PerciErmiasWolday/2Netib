@@ -1,0 +1,54 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/work_form
+
+    The form for handing in. It also works without scripts.
+
+    Context variables required for this template:
+    * see local_netib\output\work::export_form
+
+    Example context (json):
+    {"draftid": 1, "attempt": 0, "acceptsfiles": true, "acceptsphotos": true, "limits": "Up to 20 files", "pages": [], "acceptstext": true, "text": "", "strings": "{}"}
+}}
+<form id="nb-handin" class="nb-panel" method="post" enctype="multipart/form-data" action="work.php?id={{cmid}}"
+    data-cmid="{{cmid}}" data-maxfiles="{{maxfiles}}" data-maxbytes="{{maxbytes}}"{{#hasdrafts}} data-drafts="1"{{/hasdrafts}} data-strings="{{strings}}">
+    <h2>{{#str}}yourwork, local_netib{{/str}}</h2>
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <input type="hidden" name="draftid" value="{{draftid}}">
+    <input type="hidden" name="attempt" value="{{attempt}}">
+    {{#acceptsfiles}}
+    <div class="nb-capture nb-js">
+        {{#acceptsphotos}}
+        <label><input type="file" accept="image/*" capture="environment" data-add="camera"><span class="btn btn-primary">{{#str}}takephoto, local_netib{{/str}}</span></label>
+        <label><input type="file" accept="image/*" multiple data-add="photos"><span class="btn">{{#str}}uploadphotos, local_netib{{/str}}</span></label>
+        {{/acceptsphotos}}
+        <label><input type="file"{{#accept}} accept="{{accept}}"{{/accept}} multiple data-add="documents"><span class="btn">{{#str}}uploaddocument, local_netib{{/str}}</span></label>
+        {{#acceptstext}}<button type="button" class="btn" data-act="opentext"{{#opentext}} hidden{{/opentext}}>{{#str}}typeanswer, local_netib{{/str}}</button>{{/acceptstext}}
+    </div>
+    <div class="nb-field nb-nojs">
+        <label for="nb-files">{{#str}}addfiles, local_netib{{/str}}</label>
+        <input id="nb-files" type="file" name="files[]" multiple{{#accept}} accept="{{accept}}"{{/accept}}>
+    </div>
+    <p class="nb-hint">{{limits}}{{#types}} {{types}}{{/types}}</p>
+    <ol class="nb-sheets" id="nb-sheets">{{#pages}}{{> local_netib/work_sheet }}{{/pages}}</ol>
+    <template id="nb-sheet">{{#newsheet}}{{> local_netib/work_sheet }}{{/newsheet}}</template>
+    {{/acceptsfiles}}
+    {{#acceptstext}}
+    <div class="nb-field{{^opentext}} nb-closed{{/opentext}}" id="nb-text">
+        <label for="nb-answer">{{#str}}typedanswer, local_netib{{/str}}</label>
+        <textarea id="nb-answer" name="answer" rows="8">{{text}}</textarea>
+    </div>
+    {{/acceptstext}}
+    <div class="nb-savebar">
+        <p class="nb-savestate" id="nb-savestate" role="status">{{#savedat}}{{#str}}savestate_saved, local_netib, {{savedat}}{{/str}}{{/savedat}}</p>
+        <p class="nb-error" id="nb-formerror" role="alert" hidden></p>
+        <div class="nb-actions">
+            <button class="btn btn-primary" name="action" value="submit">{{#str}}handin, local_netib{{/str}}</button>
+            {{#hasdrafts}}<button class="btn" name="action" value="savedraft">{{#str}}savedraft, local_netib{{/str}}</button>{{/hasdrafts}}
+        </div>
+    </div>
+    {{#hasdrafts}}<p class="nb-hint">{{#str}}handinfinal, local_netib{{/str}}</p>{{/hasdrafts}}
+</form>

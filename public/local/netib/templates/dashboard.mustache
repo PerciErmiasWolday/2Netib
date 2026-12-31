@@ -1,0 +1,61 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/dashboard
+
+    The dashboard of every role.
+
+    Context variables required for this template:
+    * see local_netib\output\dashboard
+
+    Example context (json):
+    {"greeting": "Hello, Hanna", "today": "Friday, 26 December", "isempty": true}
+}}
+<header class="nb-head nb-head-row">
+    <div>
+        <h1>{{greeting}}</h1>
+        <p>{{today}}</p>
+    </div>
+    {{#teacher.homeworkurl}}<a class="btn btn-primary" href="{{teacher.homeworkurl}}">{{#str}}createhomework, local_netib{{/str}}</a>{{/teacher.homeworkurl}}
+</header>
+
+{{#isempty}}<p class="nb-empty">{{#str}}nocourses, local_netib{{/str}}</p>{{/isempty}}
+
+<div class="nb-columns{{#aside}} nb-columns-aside{{/aside}}">
+    <div>
+        {{#admin}}{{> local_netib/dashboard_admin }}{{/admin}}
+        {{#hasoverseen}}{{> local_netib/overseen_courses }}{{/hasoverseen}}
+        {{#teacher}}{{> local_netib/dashboard_teacher }}{{/teacher}}
+        {{#student}}{{> local_netib/dashboard_student }}{{/student}}
+    </div>
+    {{#aside}}
+    <div>
+        {{#hastoday}}
+        <section class="nb-section">
+            <h2>{{#str}}todayevents, local_netib{{/str}}</h2>
+            <ul class="nb-list">
+                {{#today}}<li class="nb-row"><span class="nb-time">{{moment}}</span><div class="nb-row-main"><div class="nb-row-title">{{name}}</div>{{#coursename}}<div class="nb-row-meta">{{coursename}}</div>{{/coursename}}</div></li>{{/today}}
+            </ul>
+        </section>
+        {{/hastoday}}
+        {{#hasquizzes}}
+        <section class="nb-section">
+            <h2>{{#str}}upcomingquizzes, local_netib{{/str}}</h2>
+            <ul class="nb-list">
+                {{#quizzes}}<li class="nb-row"><div class="nb-row-main"><a class="nb-row-title" href="{{url}}">{{name}}</a><div class="nb-row-meta">{{coursename}}</div><div class="nb-row-meta">{{moment}}</div></div></li>{{/quizzes}}
+            </ul>
+        </section>
+        {{/hasquizzes}}
+        {{#hasannouncements}}
+        <section class="nb-section">
+            <div class="nb-section-head"><h2>{{#str}}announcements, local_netib{{/str}}</h2><a href="{{announcementsurl}}">{{#str}}allannouncements, local_netib{{/str}}</a></div>
+            <ul class="nb-list">
+                {{#announcements}}{{> local_netib/announcement_row }}{{/announcements}}
+            </ul>
+        </section>
+        {{/hasannouncements}}
+    </div>
+    {{/aside}}
+</div>

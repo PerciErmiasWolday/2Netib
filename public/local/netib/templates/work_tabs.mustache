@@ -1,0 +1,18 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/work_tabs
+
+    Filters with the number of items behind each.
+
+    Context variables required for this template:
+    * see local_netib\output\assignments::export_tabs
+
+    Example context (json):
+    {"tabs": [{"label": "To do", "count": 3, "url": "#", "iscurrent": true}]}
+}}
+<ul class="nb-tabs">
+    {{#tabs}}<li><a href="{{url}}"{{#iscurrent}} aria-current="true"{{/iscurrent}}>{{label}} <span class="nb-count">{{count}}</span></a></li>{{/tabs}}
+</ul>

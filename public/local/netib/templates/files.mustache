@@ -1,0 +1,27 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/files
+
+    Files that were handed in or attached, with small previews of photos.
+
+    Context variables required for this template:
+    * see local_netib\output\attempt_presenter::files
+
+    Example context (json):
+    {"files": [{"label": "Page 1", "url": "#", "isimage": false, "type": "PDF", "size": "80 KB"}]}
+}}
+<ul class="nb-pages">
+    {{#files}}
+    <li>
+        <a href="{{url}}"{{#isimage}} data-nb-view="{{url}}" data-nb-label="{{label}}"{{/isimage}}>
+            {{#thumb}}<img src="{{thumb}}" alt="" loading="lazy" width="128" height="160">{{/thumb}}
+            {{^thumb}}<span class="nb-filetype" aria-hidden="true">{{type}}</span>{{/thumb}}
+            <span>{{label}}</span>
+        </a>
+        {{^isimage}}<span class="nb-small nb-muted">{{type}}, {{size}}</span>{{/isimage}}
+    </li>
+    {{/files}}
+</ul>

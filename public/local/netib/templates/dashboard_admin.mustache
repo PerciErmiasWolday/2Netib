@@ -1,0 +1,25 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/dashboard_admin
+
+    School figures and the pages an administrator uses most.
+
+    Context variables required for this template:
+    * see local_netib\output\dashboard::export_admin
+
+    Example context (json):
+    {"figures": [{"label": "Students", "value": 100}], "actions": [{"label": "Add a person", "url": "#"}]}
+}}
+<section class="nb-section">
+    <h2>{{#str}}schooloverview, local_netib{{/str}}</h2>
+    <dl class="nb-figures">
+        {{#figures}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/figures}}
+    </dl>
+    <div class="nb-actions">
+        {{#actions}}<a class="btn btn-outline-primary btn-sm" href="{{url}}">{{label}}</a>{{/actions}}
+    </div>
+</section>
+{{#hasoverseen}}{{> local_netib/overseen_courses }}{{/hasoverseen}}

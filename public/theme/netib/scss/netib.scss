@@ -1,0 +1,394 @@
+// 2Netib interface rules, placed after Boost.
+
+@font-face {
+    font-family: "Noto Sans Ethiopic";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("[[font:theme|noto-sans-ethiopic.woff2]]") format("woff2");
+    unicode-range: U+030E, U+1200-1399, U+2D80-2DDE, U+AB01-AB2E;
+}
+
+// Page frame ---------------------------------------------------------------
+
+html,
+body,
+#page-wrapper,
+#page {
+    background-color: $netib-ivory;
+}
+
+.mds-nav-pill__indicator {
+    background-color: $netib-gold;
+}
+
+:focus-visible {
+    outline: 2px solid $netib-navy;
+    outline-offset: 2px;
+}
+
+// The 2Netib frame (style/frame.css) takes the place of Boost's navigation bar. Boost's own panels start beside it.
+#page-wrapper .nb-header,
+#page-wrapper .nb-course {
+    flex-shrink: 0;
+}
+
+#page.drawers {
+    margin-top: 0;
+
+    .main-inner {
+        margin-top: 0 !important; /* stylelint-disable-line declaration-no-important */
+    }
+}
+
+.pagelayout-secure #page {
+    margin-top: 60px;
+}
+
+#page-header h1,
+#page-header .h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+#page-header .header-actions-container {
+    display: flex;
+    align-items: center;
+}
+
+@include media-breakpoint-up(lg) {
+    .nb-framed {
+        .drawer-left {
+            inset-inline-start: var(--nb-rail);
+        }
+
+        .drawer-left:not(.show) {
+            visibility: hidden;
+        }
+
+        .stickyfooter {
+            inset-inline-start: var(--nb-rail);
+        }
+
+        #page-wrapper:has(> .drawer-left.show) .nb-course {
+            margin-inline-start: $drawer-left-width;
+        }
+    }
+}
+
+@include media-breakpoint-down(lg) {
+    .nb-framed .stickyfooter {
+        bottom: var(--nb-bottom);
+    }
+
+    .nb-framed .btn-footer-popover {
+        display: none;
+    }
+}
+
+
+// Login --------------------------------------------------------------------
+
+.netib-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.25rem;
+    background-color: $netib-ivory;
+}
+
+.netib-login-box {
+    width: 100%;
+    max-width: 24rem;
+
+    .loginform > h1,
+    .loginform > h1 + p,
+    #loginlogo {
+        @include visually-hidden();
+    }
+
+    .login-form .login-input-wrapper > .form-control,
+    .login-form .login-input-wrapper > .toggle-sensitive-wrapper {
+        width: 100%;
+    }
+
+    .login-form .login-input-wrapper .form-control {
+        &,
+        &:hover,
+        &:focus {
+            background-color: $white;
+        }
+    }
+
+    .login-cookiesnotice {
+        margin-top: 1.5rem;
+        font-size: $font-size-sm;
+    }
+}
+
+.netib-login-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.25rem;
+
+    .netib-mark {
+        height: 3.5rem;
+        width: 1.5rem;
+        background: url("[[pix:theme|mark]]") center / contain no-repeat;
+    }
+
+    strong {
+        display: block;
+        font-size: 1.75rem;
+        line-height: 1.2;
+        color: $netib-navy;
+    }
+
+    p {
+        margin: 0;
+        color: $netib-muted;
+    }
+}
+
+.netib-login-help {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid $netib-line;
+    font-size: $font-size-sm;
+    color: $netib-muted;
+}
+
+// Assignment pages -----------------------------------------------------------
+
+// On a phone, core's two-column status tables are wider than the screen. Stack each label over its value.
+@include media-breakpoint-down(sm) {
+    .path-mod-assign .submissionstatustable,
+    .path-mod-assign .feedback {
+        table,
+        tbody,
+        tr,
+        th,
+        td {
+            display: block;
+            width: 100% !important; /* stylelint-disable-line declaration-no-important */
+        }
+
+        th {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        td {
+            padding-top: 0.125rem;
+            border-top: 0;
+            overflow-wrap: anywhere;
+        }
+    }
+}
+
+// Search, group and filter controls above the submissions table sit in one unbroken line in core.
+@include media-breakpoint-down(md) {
+    .path-mod-assign .tertiary-navigation > .d-flex {
+        flex-wrap: wrap;
+        row-gap: 0.5rem;
+    }
+}
+
+// The submissions table has twelve columns. On a phone each student becomes a block with one labelled line per column;
+// the labels come from theme_netib's assignment renderer.
+@include media-breakpoint-down(md) {
+    #submissions {
+        &,
+        > tbody,
+        > tbody > tr {
+            display: block;
+        }
+
+        > thead,
+        > tbody > tr.emptyrow,
+        > tbody > tr > [data-column="email"],
+        > tbody > tr > [data-column="timemarked"],
+        > tbody > tr > [data-column="finalgrade"],
+        > tbody > tr > td:empty {
+            display: none;
+        }
+
+        > tbody > tr {
+            position: relative;
+            margin-bottom: 0.75rem;
+            padding: 0.625rem 0.75rem;
+            background-color: $white;
+            border: 1px solid $netib-line;
+            border-radius: $border-radius;
+        }
+
+        > tbody > tr > td {
+            display: grid;
+            grid-template-columns: 7rem minmax(0, 1fr);
+            gap: 0.5rem;
+            align-items: center;
+            padding: 0.25rem 0;
+            border: 0;
+            box-shadow: none;
+            background-color: transparent;
+            overflow-wrap: anywhere;
+
+            &::before {
+                content: attr(data-label);
+                font-size: $font-size-sm;
+                color: $netib-muted;
+            }
+        }
+
+        > tbody > tr > [data-column="fullname"] {
+            display: block;
+            padding-inline-end: 2.5rem;
+            font-weight: 600;
+
+            &::before {
+                content: none;
+            }
+        }
+
+        > tbody > tr > [data-column="select"] {
+            display: block;
+            position: absolute;
+            inset-block-start: 1rem;
+            inset-inline-end: 0.875rem;
+
+            &::before {
+                content: none;
+            }
+
+            input {
+                width: 1.25rem;
+                height: 1.25rem;
+            }
+        }
+    }
+}
+
+// Core keeps messages in two columns on a phone, too narrow to read. Put the conversation under the list.
+@include media-breakpoint-down(md) {
+    #page-message-index .message-app .row {
+        height: auto !important; /* stylelint-disable-line declaration-no-important */
+
+        > .col-4,
+        > .col-8 {
+            width: 100%;
+        }
+
+        > .col-8 {
+            min-height: 60vh;
+            border-top: 1px solid $netib-line;
+        }
+    }
+}
+
+// Generated patterns say nothing about a course and cost data to download.
+.block_myoverview .card-img-top {
+    display: none;
+}
+
+// Keep name, email and deadline inside the grading screen's fixed-height header.
+.path-mod-assign [data-region="grading-navigation-panel"] [data-region="user-info"] {
+    font-size: $font-size-sm;
+    line-height: 1.35;
+
+    h4 {
+        font-size: 1rem;
+        margin: 0;
+    }
+}
+
+// The calendar says in words and with an icon what an entry is. Its colours would be the only ones of their kind here.
+.calendarwrapper .event .card-header,
+.calendar_event_course,
+.calendar_event_user,
+.calendar_event_group,
+.calendar_event_category,
+.calendar_event_site {
+    background-color: #fff !important; /* stylelint-disable-line declaration-no-important */
+}
+
+.calendarwrapper .event .card-header {
+    border-left: 3px solid $primary;
+
+    .name {
+        font-size: 1.0625rem;
+    }
+}
+
+.activity-dates {
+    overflow-wrap: anywhere;
+
+    > div,
+    div {
+        white-space: normal;
+        flex-wrap: wrap;
+    }
+}
+
+// Boost hides its footer until a button is pressed. This one is a plain end of the page.
+#page-footer.nb-footer-moodle {
+    display: block !important; /* stylelint-disable-line declaration-no-important */
+    width: 100%;
+    max-width: 830px;
+    margin: 2rem auto 0;
+    padding: 1rem 1rem 5rem;
+    font-size: 0.8125rem;
+    color: $text-muted;
+    background: transparent;
+    border-top: 1px solid $border-color;
+
+    p {
+        margin: 0;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+
+    .nb-footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1rem;
+    }
+}
+
+.pagelayout-report #page-footer.nb-footer-moodle,
+.pagelayout-admin #page-footer.nb-footer-moodle {
+    max-width: none;
+}
+
+.activityiconcontainer.activityiconcontainer .activityicon:not(.nofilter) {
+    filter: brightness(0) opacity(0.8) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+// Until scripts have turned the conditions of a quiz into a dialog, they stand below the button and not beside it.
+.quizattempt {
+    display: block;
+}
+
+.quizstartbuttondiv + form {
+    margin-top: 1rem;
+}
+
+// An error at the end of a page looks like every other notice. The link about it leads to pages for developers.
+.errorbox.alert-danger {
+    max-width: 44rem;
+    color: $body-color;
+    background: #fff;
+    border: 1px solid $border-color;
+    border-left: 4px solid $danger;
+
+    .errormessage {
+        margin: 0;
+    }
+
+    .errorcode {
+        display: none;
+    }
+}

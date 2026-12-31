@@ -1,0 +1,58 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/assignments
+
+    Every assignment of the reader, with filters, search and order.
+
+    Context variables required for this template:
+    * see local_netib\output\assignments
+
+    Example context (json):
+    {"hascourses": true, "courses": [{"value": 0, "label": "All courses"}], "student": {"tabs": [], "hasitems": false, "empty": "Nothing to do."} }
+}}
+<header class="nb-head nb-head-row">
+    <h1>{{#iscourse}}{{#str}}assignments, local_netib{{/str}}{{/iscourse}}{{^iscourse}}{{#str}}viewallassignments, local_netib{{/str}}{{/iscourse}}</h1>
+    <div class="nb-actions">{{#iscourse}}<a href="{{allurl}}">{{#str}}viewallassignments, local_netib{{/str}}</a>{{/iscourse}}{{#homeworkurl}}<a class="btn btn-primary" href="{{homeworkurl}}">{{#str}}createhomework, local_netib{{/str}}</a>{{/homeworkurl}}</div>
+</header>
+{{^hascourses}}<p class="nb-empty">{{#str}}nocourses, local_netib{{/str}}</p>{{/hascourses}}
+{{#hascourses}}
+<form class="nb-filters" method="get" action="">
+    <input type="hidden" name="show" value="{{show}}">
+    {{#iscourse}}<input type="hidden" name="course" value="{{courseid}}">{{/iscourse}}
+    {{^iscourse}}<div>
+        <label for="nb-course">{{#str}}course{{/str}}</label>
+        <select id="nb-course" name="course">{{#courses}}<option value="{{value}}"{{#isselected}} selected{{/isselected}}>{{label}}</option>{{/courses}}</select>
+    </div>{{/iscourse}}
+    <div>
+        <label for="nb-sort">{{#str}}sortby, local_netib{{/str}}</label>
+        <select id="nb-sort" name="sort">
+            <option value="">{{#str}}sort_soonest, local_netib{{/str}}</option>
+            <option value="latest"{{#islatest}} selected{{/islatest}}>{{#str}}sort_latest, local_netib{{/str}}</option>
+        </select>
+    </div>
+    <div>
+        <label for="nb-q">{{#str}}searchtitle, local_netib{{/str}}</label>
+        <input id="nb-q" type="search" name="q" value="{{search}}">
+    </div>
+    <button class="btn btn-outline-primary">{{#str}}applyfilters, local_netib{{/str}}</button>
+</form>
+{{/hascourses}}
+{{#student}}
+<section class="nb-section">
+    {{#hasboth}}<h2>{{#str}}mylearning, local_netib{{/str}}</h2>{{/hasboth}}
+    {{> local_netib/work_tabs }}
+    {{#hasitems}}<ul class="nb-list">{{#items}}{{> local_netib/student_item }}{{/items}}</ul>{{/hasitems}}
+    {{^hasitems}}<p class="nb-empty">{{empty}}</p>{{/hasitems}}
+</section>
+{{/student}}
+{{#teacher}}
+<section class="nb-section">
+    {{#hasboth}}<h2>{{#str}}myteaching, local_netib{{/str}}</h2>{{/hasboth}}
+    {{> local_netib/work_tabs }}
+    {{#hasitems}}<ul class="nb-list">{{#items}}{{> local_netib/teacher_item }}{{/items}}</ul>{{/hasitems}}
+    {{^hasitems}}<p class="nb-empty">{{empty}}</p>{{/hasitems}}
+</section>
+{{/teacher}}

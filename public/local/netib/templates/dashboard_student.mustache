@@ -1,0 +1,73 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/dashboard_student
+
+    What a student needs to act on.
+
+    Context variables required for this template:
+    * see local_netib\output\dashboard::export_student
+
+    Example context (json):
+    {"summary": [{"label": "Overdue", "value": 1, "url": "#"}], "hasurgent": false, "hasupcoming": false, "assignmentsurl": "#", "courses": []}
+}}
+<dl class="nb-figures">
+    {{#summary}}<div><dt>{{label}}</dt><dd><a href="{{url}}">{{value}}<span class="nb-hidden"> {{label}}</span></a></dd></div>{{/summary}}
+</dl>
+{{#hasurgent}}
+<section class="nb-section">
+    <h2>{{#str}}actionrequired, local_netib{{/str}} <span class="nb-count">{{urgentcount}}</span></h2>
+    <ul class="nb-list nb-list-urgent">{{#urgent}}{{> local_netib/student_item }}{{/urgent}}</ul>
+</section>
+{{/hasurgent}}
+<section class="nb-section">
+    <div class="nb-section-head">
+        <h2>{{#str}}upcoming, local_netib{{/str}}</h2>
+        <a href="{{assignmentsurl}}">{{#str}}viewallassignments, local_netib{{/str}}</a>
+    </div>
+    {{#upcoming}}
+    <h3 class="nb-group">{{title}}</h3>
+    <ul class="nb-list">{{#items}}{{> local_netib/student_item }}{{/items}}</ul>
+    {{/upcoming}}
+    {{^hasupcoming}}<p class="nb-empty">{{#str}}nothingtodo, local_netib{{/str}}</p>{{/hasupcoming}}
+</section>
+{{#feedback.hasrows}}
+<section class="nb-section">
+    <div class="nb-section-head">
+        <h2>{{#str}}recentfeedback, local_netib{{/str}}</h2>
+        <a href="{{gradesurl}}">{{#str}}allgrades, local_netib{{/str}}</a>
+    </div>
+    <ul class="nb-list">
+        {{#feedback.rows}}
+        <li class="nb-row">
+            <div class="nb-row-main">
+                <a class="nb-row-title" href="{{url}}">{{name}}</a>
+                <div class="nb-row-meta"><span>{{coursename}}</span>{{#isquiz}}<span>{{#str}}modulename, quiz{{/str}}</span>{{/isquiz}}<span>{{when}}</span></div>
+            </div>
+            <div class="nb-row-side">
+                <span class="nb-score">{{grade}}</span>
+            </div>
+        </li>
+        {{/feedback.rows}}
+    </ul>
+</section>
+{{/feedback.hasrows}}
+<section class="nb-section">
+    <div class="nb-section-head">
+        <h2>{{#str}}mycourses, local_netib{{/str}}</h2>
+        {{#continue}}<a href="{{url}}">{{#str}}continuelearning, local_netib{{/str}}: {{name}}</a>{{/continue}}
+    </div>
+    <ul class="nb-list">
+        {{#courses}}
+        <li class="nb-row">
+            <div class="nb-row-main">
+                <a class="nb-row-title" href="{{url}}">{{name}}</a>
+                <div class="nb-row-meta">{{#teachers}}<span>{{teachers}}</span>{{/teachers}}{{#next}}<span>{{next}}</span>{{/next}}</div>
+            </div>
+            {{#outstanding}}<div class="nb-row-side"><a href="{{workurl}}">{{outstanding}}<span class="nb-hidden">: {{name}}</span></a></div>{{/outstanding}}
+        </li>
+        {{/courses}}
+    </ul>
+</section>

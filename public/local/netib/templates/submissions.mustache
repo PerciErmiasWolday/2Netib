@@ -1,0 +1,90 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/submissions
+
+    Everybody's work on one assignment.
+
+    Context variables required for this template:
+    * see local_netib\output\submissions
+
+    Example context (json):
+    {"name": "Fractions worksheet", "coursename": "Mathematics Grade 9", "courseurl": "#", "backurl": "#", "scopename": "Section 9A", "figures": [{"label": "To grade", "value": 3}], "tabs": [], "rows": [], "hasrows": false, "classicurl": "#", "previewurl": "#"}
+}}
+<a class="nb-back" href="{{backurl}}">{{#str}}assignments, local_netib{{/str}}</a>
+<header class="nb-head nb-head-row">
+    <div>
+        <h1>{{name}}</h1>
+        <p>{{#due}}{{#str}}due, local_netib{{/str}} {{due}}{{/due}}</p>
+    </div>
+    {{#gradeurl}}<a class="btn btn-primary" href="{{gradeurl}}">{{gradelabel}}</a>{{/gradeurl}}
+</header>
+{{#isfinished}}<div class="nb-notice nb-notice-ok" role="status" id="nb-finished"><h2>{{#str}}gradingdone, local_netib{{/str}}</h2><p>{{finished}}</p></div>{{/isfinished}}
+{{#isunpublished}}
+<form class="nb-notice nb-head-row" method="post" action="homework.php?edit={{cmid}}">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <span>{{#str}}unpublishednotice, local_netib{{/str}}</span>
+    {{#canmanage}}<button class="btn btn-primary" name="action" value="show">{{#str}}publish, local_netib{{/str}}</button>{{/canmanage}}
+</form>
+{{/isunpublished}}
+{{#held}}
+<form class="nb-notice nb-head-row" method="post" action="grading.php?id={{cmid}}&amp;group={{group}}">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <span>{{held}} ({{scopename}})</span>
+    <button class="btn btn-primary" name="action" value="release">{{#str}}releasegrades, local_netib{{/str}}</button>
+</form>
+{{/held}}
+<div class="nb-actions nb-section">
+    {{#canmanage}}<a href="{{editurl}}">{{#str}}edithomework, local_netib{{/str}}</a>{{/canmanage}}
+    <a href="{{previewurl}}">{{#str}}studentview, local_netib{{/str}}</a>
+    {{#writeurl}}<a href="{{writeurl}}">{{writelabel}}</a>{{/writeurl}}
+    {{#gradebookurl}}<a href="{{gradebookurl}}">{{#str}}gradebook, local_netib{{/str}}</a>{{/gradebookurl}}
+    {{#canmanage}}
+    <details class="nb-menu">
+        <summary>{{#str}}moreactions, local_netib{{/str}}</summary>
+        <form method="post" action="homework.php?edit={{cmid}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <button name="action" value="duplicate">{{#str}}duplicatehomework, local_netib{{/str}}</button>
+            {{^isunpublished}}<button name="action" value="hide">{{#str}}hidehomework, local_netib{{/str}}</button>{{/isunpublished}}
+            {{#rubricurl}}<a href="{{rubricurl}}">{{#str}}rubricsetup, local_netib{{/str}}</a>{{/rubricurl}}
+            <a href="{{classicurl}}">{{#str}}classicgrading, local_netib{{/str}}</a>
+        </form>
+    </details>
+    {{/canmanage}}
+</div>
+<section>
+    <h2 class="nb-scope">{{#str}}showingscope, local_netib, {{scopename}}{{/str}}</h2>
+    <dl class="nb-figures">{{#figures}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/figures}}</dl>
+    <form class="nb-filters" method="get" action="">
+        <input type="hidden" name="id" value="{{cmid}}"><input type="hidden" name="show" value="{{show}}">
+        {{#hasscopes}}<div>
+            <label for="nb-group">{{#str}}classsections, local_netib{{/str}}</label>
+            <select id="nb-group" name="group">{{#scopes}}<option value="{{value}}"{{#isselected}} selected{{/isselected}}>{{label}}</option>{{/scopes}}</select>
+        </div>{{/hasscopes}}
+        <div>
+            <label for="nb-q">{{#str}}searchstudent, local_netib{{/str}}</label>
+            <input id="nb-q" type="search" name="q" value="{{search}}">
+        </div>
+        <button class="btn btn-outline-primary">{{#str}}applyfilters, local_netib{{/str}}</button>
+    </form>
+    {{> local_netib/work_tabs }}
+    {{#hasrows}}
+    <ul class="nb-list">
+        {{#rows}}
+        <li class="nb-row">
+            <div class="nb-row-main">
+                <a class="nb-row-title" href="{{url}}">{{name}}</a>
+                <div class="nb-row-meta"><span class="nb-status nb-status-{{status.style}}">{{status.label}}</span>{{#time}}<span>{{time}}</span>{{/time}}{{#extended}}<span>{{#str}}extendeduntil, local_netib{{/str}} {{extended}}</span>{{/extended}}{{#extendurl}}<span><a href="{{extendurl}}">{{#str}}givemoretime, local_netib{{/str}}</a></span>{{/extendurl}}</div>
+            </div>
+            <div class="nb-row-side">
+                {{#grade}}<span class="nb-score">{{grade}}</span>{{/grade}}
+                <a class="btn btn-sm{{#isprimary}} btn-primary{{/isprimary}}{{^isprimary}} btn-outline-primary{{/isprimary}}" href="{{url}}">{{action}}<span class="nb-hidden">: {{name}}</span></a>
+            </div>
+        </li>
+        {{/rows}}
+    </ul>
+    {{/hasrows}}
+    {{^hasrows}}<p class="nb-empty">{{#str}}nostudents, local_netib{{/str}}</p>{{/hasrows}}
+</section>

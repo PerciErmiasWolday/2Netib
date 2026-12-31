@@ -1,0 +1,27 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/teacher_item
+
+    One assignment in a teacher's list, with counts for the named sections.
+
+    Context variables required for this template:
+    * see local_netib\output\work_presenter::teacher_item
+
+    Example context (json):
+    {"name": "Fractions worksheet", "coursename": "Mathematics Grade 9", "scope": "9A, 9B", "url": "#", "figures": ["40 of 50 handed in", "25 to grade"], "gradeurl": "#", "gradelabel": "Start grading"}
+}}
+<li class="nb-row nb-row-stack">
+    <div class="nb-row-main">
+        <a class="nb-row-title" href="{{url}}">{{name}}</a>
+        <div class="nb-row-meta">{{^iscourse}}<span>{{coursename}}</span>{{/iscourse}}<span>{{scope}}</span>{{#due}}<span>{{due}}</span>{{/due}}</div>
+        <div class="nb-row-meta">{{#figures}}<span>{{.}}</span>{{/figures}}</div>
+        {{#isunpublished}}<div><span class="nb-status nb-status-closed">{{#str}}unpublished, local_netib{{/str}}</span></div>{{/isunpublished}}
+    </div>
+    <div class="nb-row-side">
+        {{#gradeurl}}<a class="btn btn-primary btn-sm" href="{{gradeurl}}">{{gradelabel}}<span class="nb-hidden">: {{name}}</span></a>{{/gradeurl}}
+        {{^gradeurl}}<a class="btn btn-outline-primary btn-sm" href="{{url}}">{{#str}}viewprogress, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></a>{{/gradeurl}}
+    </div>
+</li>

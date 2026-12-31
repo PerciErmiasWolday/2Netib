@@ -1,0 +1,22 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/announcement_row
+
+    One announcement in a list.
+
+    Context variables required for this template:
+    * see local_netib\local\announcements::latest
+
+    Example context (json):
+    {"subject": "Exam week", "url": "#", "moment": "Mon 29 Dec, 08:00", "isunread": true}
+}}
+<li class="nb-row">
+    <div class="nb-row-main">
+        <a class="nb-row-title" href="{{url}}">{{subject}}</a>
+        <div class="nb-row-meta">{{#isunread}}<span class="nb-tag">{{#str}}unread, local_netib{{/str}}</span>{{/isunread}}{{#showcourse}}<span>{{coursename}}</span>{{/showcourse}}<span>{{moment}}</span>{{#isscheduled}}<span>{{#str}}scheduled, local_netib{{/str}}</span>{{/isscheduled}}{{#audience}}<span>{{audience}}</span>{{/audience}}</div>
+        {{#showsummary}}<p class="nb-small nb-summary">{{summary}}</p>{{/showsummary}}
+    </div>
+</li>

@@ -1,0 +1,133 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/homework
+
+    Short form for ordinary homework.
+
+    Context variables required for this template:
+    * see local_netib\output\homework
+
+    Example context (json):
+    {"title": "New homework", "coursename": "Mathematics Grade 9", "courseurl": "#", "cancelurl": "#", "isplain": true, "due": {"date": "2027-01-09", "time": "23:59"}, "grade": 20, "acceptfiles": true, "accepttext": true}
+}}
+<div class="nb-narrow">
+<header class="nb-head">
+    <h1>{{title}}</h1>
+    <p><a href="{{courseurl}}">{{coursename}}</a></p>
+</header>
+{{#haserrors}}<div class="nb-notice nb-notice-error" role="alert"><h2>{{#str}}checkform, local_netib{{/str}}</h2><ul>{{#errors}}<li><a href="#nb-{{field}}">{{message}}</a></li>{{/errors}}</ul></div>{{/haserrors}}
+{{#courses}}
+<form class="nb-filters" method="get" action="">
+    <div>
+        <label for="nb-courseselect">{{#str}}course{{/str}}</label>
+        <select id="nb-courseselect" name="course">{{#options}}<option value="{{id}}"{{#ischosen}} selected{{/ischosen}}>{{name}}</option>{{/options}}</select>
+    </div>
+    <button class="btn">{{#str}}changecourse, local_netib{{/str}}</button>
+</form>
+{{/courses}}
+<form method="post" enctype="multipart/form-data" action="homework.php?{{#cmid}}edit={{cmid}}{{/cmid}}{{^cmid}}course={{courseid}}{{/cmid}}" id="nb-homework">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <input type="hidden" name="draftid" value="{{draftid}}">
+    <div class="nb-field">
+        <label for="nb-name">{{#str}}homeworktitle, local_netib{{/str}}</label>
+        <input type="text" id="nb-name" name="name" value="{{name}}" maxlength="255" required{{#error.name}} aria-invalid="true" aria-describedby="nb-name-error"{{/error.name}}>
+        {{#error.name}}<p class="nb-error" id="nb-name-error">{{.}}</p>{{/error.name}}
+    </div>
+    {{#hassections}}
+    <fieldset class="nb-field" id="nb-classsections">
+        <legend>{{#str}}classsections, local_netib{{/str}}</legend>
+        {{^hasownrules}}
+        <input type="hidden" name="sectionsoffered" value="1">
+        {{#sections}}<label class="nb-choice"><input type="checkbox" name="classsections[]" value="{{id}}"{{#ischosen}} checked{{/ischosen}}> {{name}}</label>{{/sections}}
+        {{/hasownrules}}
+        {{#hasownrules}}<p class="nb-hint">{{#str}}ownrules, local_netib{{/str}}</p>{{/hasownrules}}
+        {{#error.classsections}}<p class="nb-error">{{.}}</p>{{/error.classsections}}
+    </fieldset>
+    {{/hassections}}
+    <div class="nb-field">
+        <label for="nb-instructions">{{#str}}instructions, local_netib{{/str}}</label>
+        {{#isplain}}<textarea id="nb-instructions" name="instructions" rows="5">{{instructions}}</textarea>{{/isplain}}
+        {{^isplain}}<div class="nb-answer nb-rich">{{{introhtml}}}</div><p class="nb-hint">{{#str}}formattedinstructions, local_netib{{/str}}</p>{{/isplain}}
+    </div>
+    <div class="nb-field" id="nb-attachments">
+        <label for="nb-attach">{{#str}}attachments, local_netib{{/str}}</label>
+        {{#hasfiles}}<ul class="nb-list">{{#files}}<li class="nb-row"><span class="nb-row-main">{{name}} <span class="nb-muted nb-small">{{size}}</span></span><label class="nb-choice"><input type="checkbox" name="removefiles[]" value="{{name}}"> {{#str}}act_remove, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></label></li>{{/files}}</ul>{{/hasfiles}}
+        <input type="file" id="nb-attach" name="attachments[]" multiple>
+        {{#error.attachments}}<p class="nb-error">{{.}}</p>{{/error.attachments}}
+    </div>
+    <div class="nb-fields">
+        <fieldset class="nb-field" id="nb-duedate">
+            <legend>{{#str}}due, local_netib{{/str}}</legend>
+            <input type="date" name="duedate" value="{{due.date}}" required aria-label="{{#str}}duedate, local_netib{{/str}}"{{#error.duedate}} aria-invalid="true"{{/error.duedate}}>
+            <input type="time" name="duetime" value="{{due.time}}" required aria-label="{{#str}}duetime, local_netib{{/str}}">
+            {{#error.duedate}}<p class="nb-error">{{.}}</p>{{/error.duedate}}
+        </fieldset>
+        <div class="nb-field">
+            <label for="nb-grade">{{#str}}maxpoints, local_netib{{/str}}</label>
+            {{^isgradelocked}}<input type="number" class="nb-short" id="nb-grade" name="grade" value="{{grade}}" min="1" max="{{maxgrade}}" required{{#error.grade}} aria-invalid="true"{{/error.grade}}>{{/isgradelocked}}
+            {{#isgradelocked}}<p class="nb-hint" id="nb-grade">{{#str}}gradelocked, local_netib{{/str}}</p>{{/isgradelocked}}
+            {{#error.grade}}<p class="nb-error">{{.}}</p>{{/error.grade}}
+        </div>
+    </div>
+    <fieldset class="nb-field" id="nb-accept">
+        <legend>{{#str}}studentshandin, local_netib{{/str}}</legend>
+        <label class="nb-choice"><input type="checkbox" name="acceptfiles" value="1"{{#acceptfiles}} checked{{/acceptfiles}}> {{#str}}acceptfiles, local_netib{{/str}}</label>
+        <label class="nb-choice"><input type="checkbox" name="accepttext" value="1"{{#accepttext}} checked{{/accepttext}}> {{#str}}accepttext, local_netib{{/str}}</label>
+        {{#error.accept}}<p class="nb-error">{{.}}</p>{{/error.accept}}
+    </fieldset>
+    <details class="nb-more nb-section"{{#isadvanced}} open{{/isadvanced}}>
+        <summary>{{#str}}moreoptions, local_netib{{/str}}</summary>
+        <div class="nb-more-body">
+            <div class="nb-field">
+                <label for="nb-topic">{{#str}}topic, local_netib{{/str}}</label>
+                <select id="nb-topic" name="topic">{{#topics}}<option value="{{number}}"{{#ischosen}} selected{{/ischosen}}>{{name}}</option>{{/topics}}</select>
+            </div>
+            <div class="nb-fields">
+                <fieldset class="nb-field" id="nb-opens">
+                    <legend>{{#str}}opensfield, local_netib{{/str}}</legend>
+                    <input type="date" name="opensdate" value="{{opens.date}}" aria-label="{{#str}}opensdate, local_netib{{/str}}">
+                    <input type="time" name="openstime" value="{{opens.time}}" aria-label="{{#str}}openstime, local_netib{{/str}}">
+                    {{#error.opens}}<p class="nb-error">{{.}}</p>{{/error.opens}}
+                </fieldset>
+                <fieldset class="nb-field" id="nb-closes">
+                    <legend>{{#str}}closesfield, local_netib{{/str}}</legend>
+                    <input type="date" name="closesdate" value="{{closes.date}}" aria-label="{{#str}}closesdate, local_netib{{/str}}">
+                    <input type="time" name="closestime" value="{{closes.time}}" aria-label="{{#str}}closestime, local_netib{{/str}}">
+                    <p class="nb-hint">{{#str}}closeshint, local_netib{{/str}}</p>
+                    {{#error.closes}}<p class="nb-error">{{.}}</p>{{/error.closes}}
+                </fieldset>
+            </div>
+            {{#hassections}}
+            <fieldset class="nb-field" id="nb-sectiondates">
+                <legend>{{#str}}sectiondates, local_netib{{/str}}</legend>
+                <p class="nb-hint">{{#str}}sectiondateshint, local_netib{{/str}}</p>
+                {{#sections}}
+                <div class="nb-sectiondate"><span>{{name}}</span>
+                    <input type="date" name="section{{id}}date" value="{{due.date}}" aria-label="{{#str}}duedate, local_netib{{/str}}: {{name}}">
+                    <input type="time" name="section{{id}}time" value="{{due.time}}" aria-label="{{#str}}duetime, local_netib{{/str}}: {{name}}">
+                </div>
+                {{/sections}}
+                {{#error.sectiondates}}<p class="nb-error">{{.}}</p>{{/error.sectiondates}}
+            </fieldset>
+            {{/hassections}}
+            <label class="nb-choice"><input type="checkbox" name="resubmit" value="1"{{#resubmit}} checked{{/resubmit}}> {{#str}}resubmitoption, local_netib{{/str}}</label>
+            <label class="nb-choice"><input type="checkbox" name="holdgrades" value="1"{{#holdgrades}} checked{{/holdgrades}}> {{#str}}holdgradesoption, local_netib{{/str}}</label>
+            {{#hascategories}}
+            <div class="nb-field">
+                <label for="nb-gradecat">{{#str}}gradecategory, local_netib{{/str}}</label>
+                <select id="nb-gradecat" name="gradecat">{{#categories}}<option value="{{id}}"{{#ischosen}} selected{{/ischosen}}>{{name}}</option>{{/categories}}</select>
+            </div>
+            {{/hascategories}}
+            <p class="nb-hint"><a href="{{fullformurl}}">{{#str}}fullassignmentform, local_netib{{/str}}</a></p>
+        </div>
+    </details>
+    <div class="nb-actions">
+        <button class="btn btn-primary" name="action" value="publish">{{#ispublished}}{{#str}}savechanges{{/str}}{{/ispublished}}{{^ispublished}}{{#str}}publish, local_netib{{/str}}{{/ispublished}}</button>
+        <button class="btn" name="action" value="save">{{#ispublished}}{{#str}}saveandhide, local_netib{{/str}}{{/ispublished}}{{^ispublished}}{{#str}}saveunpublished, local_netib{{/str}}{{/ispublished}}</button>
+        <a href="{{cancelurl}}">{{#str}}cancel{{/str}}</a>
+    </div>
+</form>
+</div>

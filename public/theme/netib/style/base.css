@@ -1,0 +1,352 @@
+/* 2Netib light pages: reset, typography, page frame and forms. Pages of Moodle itself use Boost for these. */
+
+@font-face {
+    font-family: "Noto Sans";
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("[[wwwroot]]/theme/font.php/netib/theme/[[rev]]/noto-sans/noto-sans-normal-latin.woff2") format("woff2");
+    unicode-range: U+0-FF, U+131, U+152-153, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+@font-face {
+    font-family: "Noto Sans Ethiopic";
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("[[wwwroot]]/theme/font.php/netib/theme/[[rev]]/noto-sans-ethiopic.woff2") format("woff2");
+    unicode-range: U+30E, U+1200-1399, U+2D80-2DDE, U+AB01-AB2E;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 1rem;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font: 400 1rem/1.5 "Noto Sans", "Noto Sans Ethiopic", system-ui, -apple-system, "Segoe UI", Roboto, "Nyala", "Abyssinica SIL", Arial, sans-serif;
+    color: var(--nb-text);
+    background: var(--nb-ivory);
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--nb-navy);
+    overflow-wrap: anywhere;
+}
+
+h1 {
+    font-size: 1.5rem;
+}
+
+h2 {
+    font-size: 1.125rem;
+}
+
+h3 {
+    font-size: 1rem;
+}
+
+p {
+    margin: 0 0 0.75rem;
+}
+
+a {
+    color: var(--nb-link);
+}
+
+img {
+    max-width: 100%;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+:focus-visible {
+    outline: 2px solid var(--nb-navy);
+    outline-offset: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.nb-skip {
+    position: absolute;
+    left: 0.5rem;
+    top: -4rem;
+    z-index: 30;
+    padding: 0.5rem 1rem;
+    background: #fff;
+}
+
+.nb-skip:focus {
+    top: 0.5rem;
+}
+
+.nb-loginas {
+    margin: 0;
+    padding: 0.375rem 1rem;
+    text-align: center;
+    background: var(--nb-gold);
+    color: var(--nb-navy);
+}
+
+.nb-page {
+    width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.75rem 1.5rem 3rem;
+    flex: 1;
+}
+
+.nb-page:focus {
+    outline: 0;
+}
+
+.nb-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--nb-line);
+    font-size: 0.8125rem;
+    color: var(--nb-muted);
+}
+
+.nb-footer > * {
+    max-width: 69rem;
+    margin: 0 auto;
+}
+
+@media (max-width: 35.9375rem) {
+    .nb-page {
+        padding: 1.25rem 1rem 2.5rem;
+    }
+}
+
+/* Buttons and forms, with Boost's class names so that shared templates look right on both kinds of page. */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    border: 1px solid var(--nb-navy);
+    border-radius: var(--nb-radius);
+    font: inherit;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    color: var(--nb-navy);
+    background: #fff;
+}
+
+.btn:hover {
+    background: var(--nb-ivory);
+}
+
+.btn-primary {
+    color: #fff;
+    background: var(--nb-navy);
+}
+
+.btn-primary:hover {
+    color: #fff;
+    background: #24355c;
+}
+
+.btn[disabled],
+.btn[aria-disabled="true"] {
+    color: var(--nb-muted);
+    background: #e9e6df;
+    border-color: #d5d0c5;
+    cursor: default;
+}
+
+.btn-sm {
+    min-height: 2.25rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+label,
+legend {
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    background: #fff;
+    border: 1px solid #8a8f9c;
+    border-radius: var(--nb-radius);
+}
+
+select {
+    padding-inline-end: 2rem;
+    text-overflow: ellipsis;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    resize: vertical;
+}
+
+input[type="file"] {
+    max-width: 100%;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--nb-navy);
+}
+
+[aria-invalid="true"] {
+    border-color: var(--nb-danger);
+    border-width: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .btn {
+        transition: background-color 0.12s;
+    }
+}
+
+@media print {
+    .nb-footer {
+        display: none;
+    }
+}
+
+/* Login page. Moodle's form with this frame around it. */
+
+.nb-login {
+    width: 100%;
+    max-width: 26.5rem;
+    margin: auto;
+    padding: 2rem 1.25rem;
+}
+
+.nb-login-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.nb-login-brand strong {
+    display: block;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--nb-navy);
+}
+
+.nb-login-brand p {
+    margin: 0;
+    color: var(--nb-muted);
+}
+
+.nb-mark {
+    width: 1.5rem;
+    height: 3.5rem;
+    background:
+        radial-gradient(circle at 50% 23%, var(--nb-gold) 0.56rem, transparent 0.6rem),
+        radial-gradient(circle at 50% 77%, var(--nb-navy) 0.56rem, transparent 0.6rem);
+}
+
+.loginform > .h2 {
+    font-size: 1.125rem;
+}
+
+.loginform .form-label {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.loginform .form-control,
+.loginform .btn {
+    width: 100%;
+}
+
+.loginform .mb-3 {
+    margin-bottom: 1rem;
+}
+
+.loginform .alert {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    border: 1px solid var(--nb-line);
+    border-inline-start: 4px solid var(--nb-navy);
+}
+
+.loginform .alert-danger {
+    border-inline-start-color: var(--nb-danger);
+}
+
+.loginform .alert strong {
+    display: block;
+}
+
+.loginform .nb-choice {
+    margin-top: 0.5rem;
+    font-weight: 400;
+}
+
+/* Its icons, language menu and cookie dialog need Moodle's scripts. The frame has its own. */
+.login-input-icon,
+.login-languagemenu,
+.login-cookiesnotice {
+    display: none !important;
+}
+
+.nb-login-help {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--nb-line);
+    font-size: 0.875rem;
+    color: var(--nb-muted);
+}
+
+.nb-login-help details {
+    margin-bottom: 0.75rem;
+}
+
+.nb-login-help summary {
+    min-height: 2rem;
+    cursor: pointer;
+}

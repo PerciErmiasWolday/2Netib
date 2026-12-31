@@ -1,0 +1,43 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/contact
+
+    Form for a message.
+
+    Context variables required for this template:
+    * see local_netib\output\contact
+
+    Example context (json):
+    {"title": "Write to your teacher", "haspeople": false, "nobody": "Nobody", "courseid": 1}
+}}
+<div class="nb-narrow">
+<a class="nb-back" href="{{backurl}}">{{backname}}</a>
+<header class="nb-head"><h1>{{title}}</h1></header>
+{{#haschoices}}
+<form class="nb-filters" method="get" action="contact.php"><input type="hidden" name="id" value="{{courseid}}">
+    {{#hasscopes}}<div><label for="nb-group">{{#str}}classsections, local_netib{{/str}}</label><select id="nb-group" name="group">{{#scopes}}<option value="{{value}}"{{#isselected}} selected{{/isselected}}>{{label}}</option>{{/scopes}}</select></div>{{/hasscopes}}
+    <div><label for="nb-about">{{#str}}messageabout, local_netib{{/str}}</label><select id="nb-about" name="about"><option value="0">{{#str}}wholecourse, local_netib{{/str}}</option>{{#homework}}<option value="{{value}}"{{#isselected}} selected{{/isselected}}>{{label}}</option>{{/homework}}</select></div>
+    {{#hasaudiences}}<div><label for="nb-audience">{{#str}}audience, local_netib{{/str}}</label><select id="nb-audience" name="audience">{{#audiences}}<option value="{{value}}"{{#isselected}} selected{{/isselected}}>{{label}}</option>{{/audiences}}</select></div>{{/hasaudiences}}
+    <button class="btn">{{#str}}applyfilters, local_netib{{/str}}</button>
+</form>
+{{/haschoices}}
+{{^haspeople}}<p class="nb-empty">{{nobody}}</p>{{/haspeople}}
+{{#haspeople}}
+{{#haserrors}}<div class="nb-notice nb-notice-error" role="alert"><h2>{{#str}}checkform, local_netib{{/str}}</h2><ul>{{#errors}}<li><a href="#nb-{{field}}">{{message}}</a></li>{{/errors}}</ul></div>{{/haserrors}}
+<form method="post" action="contact.php" data-guard="1">
+    {{> local_netib/contact_fields }}
+    <input type="hidden" name="chosensent" value="1">
+    <fieldset class="nb-field" id="nb-people">
+        <legend>{{#str}}recipients, local_netib{{/str}} <span class="nb-count">{{peoplecount}}</span></legend>
+        <div class="nb-checklist">{{#people}}<label class="nb-choice"><input type="checkbox" name="to_ids[]" value="{{id}}"{{#ischosen}} checked{{/ischosen}}> {{name}}</label>{{/people}}</div>
+    </fieldset>
+    <div class="nb-field"><label for="nb-subject">{{#str}}subject, local_netib{{/str}}</label><input type="text" id="nb-subject" name="subject" value="{{subject}}" maxlength="255"></div>
+    <div class="nb-field"><label for="nb-text">{{#str}}message, local_netib{{/str}}</label><textarea id="nb-text" name="text" rows="6" required{{#error.text}} aria-invalid="true"{{/error.text}}>{{text}}</textarea></div>
+    {{#isstaff}}<p class="nb-hint">{{#str}}privatehint, local_netib{{/str}}</p>{{/isstaff}}
+    <div class="nb-actions"><button class="btn btn-primary" name="action" value="preview">{{#str}}previewmessage, local_netib{{/str}}</button><a href="{{backurl}}">{{#str}}cancel, moodle{{/str}}</a></div>
+</form>
+{{/haspeople}}
+</div>

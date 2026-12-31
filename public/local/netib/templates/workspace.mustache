@@ -1,0 +1,121 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/workspace
+
+    One student's work beside the grade and feedback for it.
+
+    Context variables required for this template:
+    * see local_netib\output\workspace
+
+    Example context (json):
+    {"name": "Fractions worksheet", "scopename": "Section 9A", "listurl": "#", "position": "Student 12 of 50, 38 to grade", "studentname": "Hanna Tesfaye", "sections": "Section 9A", "students": [], "filters": [], "isempty": true, "emptytext": "Nothing was handed in."}
+}}
+<div class="nb-wbar">
+    <div class="nb-wbar-title">
+        <h1><a href="{{listurl}}">{{name}}</a></h1>
+        <p><span id="nb-scope">{{scopename}}</span> · <span id="nb-position">{{position}}</span></p>
+    </div>
+    <form class="nb-stepper" method="get" action="">
+        <input type="hidden" name="id" value="{{cmid}}"><input type="hidden" name="group" value="{{group}}">
+        {{#previousurl}}<a class="btn btn-sm" id="nb-previous" href="{{previousurl}}">{{#str}}previous{{/str}}</a>{{/previousurl}}
+        <select name="userid" aria-label="{{#str}}choosestudent, local_netib{{/str}}">{{#students}}<option value="{{id}}"{{#iscurrent}} selected{{/iscurrent}}>{{label}}</option>{{/students}}</select>
+        <select name="show" class="nb-stepper-filter" aria-label="{{#str}}choosefilter, local_netib{{/str}}">{{#filters}}<option value="{{value}}"{{#iscurrent}} selected{{/iscurrent}}>{{label}}</option>{{/filters}}</select>
+        <button class="btn btn-sm">{{#str}}go{{/str}}</button>
+        {{#nexturl}}<a class="btn btn-sm" id="nb-next" href="{{nexturl}}">{{#str}}skip, local_netib{{/str}}</a>{{/nexturl}}
+    </form>
+</div>
+<div class="nb-wmain">
+    <section class="nb-work" aria-label="{{#str}}studentswork, local_netib{{/str}}">
+        {{#haspages}}
+        <div class="nb-worktools nb-js" id="nb-worktools">
+            <button type="button" class="nb-icon" data-tool="up" title="{{#str}}previouspage, local_netib{{/str}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg><span class="nb-hidden">{{#str}}previouspage, local_netib{{/str}}</span></button>
+            <span class="nb-pagecount" id="nb-pagecount" role="status"></span>
+            <button type="button" class="nb-icon" data-tool="down" title="{{#str}}nextpage, local_netib{{/str}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg><span class="nb-hidden">{{#str}}nextpage, local_netib{{/str}}</span></button>
+            <span class="nb-spacer"></span>
+            <button type="button" class="nb-icon" data-tool="out" title="{{#str}}zoomout, local_netib{{/str}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span class="nb-hidden">{{#str}}zoomout, local_netib{{/str}}</span></button>
+            <button type="button" class="nb-icon" data-tool="in" title="{{#str}}zoomin, local_netib{{/str}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span class="nb-hidden">{{#str}}zoomin, local_netib{{/str}}</span></button>
+            <button type="button" class="nb-icon" data-tool="rotate" title="{{#str}}act_rotate, local_netib{{/str}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 3v5h-5"/></svg><span class="nb-hidden">{{#str}}act_rotate, local_netib{{/str}}</span></button>
+            <button type="button" class="nb-icon" data-tool="full" title="{{#str}}fullscreen, local_netib{{/str}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span class="nb-hidden">{{#str}}fullscreen, local_netib{{/str}}</span></button>
+        </div>
+        {{/haspages}}
+        <div class="nb-stage" id="nb-stage" tabindex="0" aria-label="{{#str}}studentswork, local_netib{{/str}}">
+            {{#isempty}}<p class="nb-paper">{{emptytext}}</p>{{/isempty}}
+            {{#answer}}<div class="nb-paper nb-rich">{{{answer}}}</div>{{/answer}}
+            {{#files}}
+            {{#isimage}}<figure data-page="{{number}}"><div class="nb-turn"><img src="{{url}}" alt="{{label}}" decoding="async"></div><figcaption class="nb-small"><a href="{{url}}">{{#str}}downloadfile, local_netib, {{label}}{{/str}}</a></figcaption></figure>{{/isimage}}
+            {{^isimage}}<div class="nb-paper">
+                <p><strong>{{label}}</strong> <span class="nb-muted">{{type}}, {{size}}</span></p>
+                <p class="nb-actions">{{#ispdf}}<button type="button" class="btn btn-sm nb-js" data-pdf="{{url}}">{{#str}}showhere, local_netib{{/str}}</button>{{/ispdf}}<a class="btn btn-sm" href="{{url}}">{{#str}}download{{/str}}</a></p>
+            </div>{{/isimage}}
+            {{/files}}
+        </div>
+    </section>
+    <section class="nb-assess" aria-label="{{#str}}gradeandfeedback, local_netib{{/str}}">
+        <h2>{{studentname}}</h2>
+        <p class="nb-muted nb-small">{{coursename}}{{#sections}} · {{sections}}{{/sections}}</p>
+        <p>{{#status}}<span class="nb-status nb-status-{{style}}">{{label}}</span>{{/status}}{{#time}} <span class="nb-muted nb-small">{{time}}{{^islate}}, {{#str}}ontime, local_netib{{/str}}{{/islate}}</span>{{/time}}</p>
+        {{#extended}}<p class="nb-small">{{#str}}extendeduntil, local_netib{{/str}} {{extended}}</p>{{/extended}}
+        {{#hasattempts}}<ul class="nb-tabs">{{#attempts}}<li><a href="{{url}}"{{#iscurrent}} aria-current="true"{{/iscurrent}}>{{label}}</a></li>{{/attempts}}</ul>{{/hasattempts}}
+        {{#result}}{{#isold}}<p class="nb-notice">{{#str}}oldattemptnotice, local_netib{{/str}}</p>{{/isold}}{{> local_netib/feedback }}{{/result}}
+        {{#form}}
+        {{#islocked}}<p class="nb-notice nb-notice-error">{{#str}}error_gradelocked, local_netib{{/str}}</p>{{/islocked}}
+        <form id="nb-grading" method="post" action="grading.php?id={{cmid}}&amp;group={{group}}&amp;show={{show}}&amp;userid={{userid}}" data-key="{{key}}" data-strings="{{strings}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="token" value="{{token}}">
+            <p class="nb-error" id="nb-gradeerror" role="alert"{{^error}} hidden{{/error}}>{{error}}</p>
+            {{#haspoints}}
+            <div class="nb-field">
+                <label for="nb-gradefield">{{#str}}grade, local_netib{{/str}}</label>
+                <div class="nb-gradeline"><input type="text" inputmode="decimal" autocomplete="off" id="nb-gradefield" name="grade" value="{{value}}"{{#islocked}} readonly{{/islocked}}> <span>/ {{maximum}}</span></div>
+            </div>
+            {{/haspoints}}
+            {{#hasscale}}
+            <div class="nb-field">
+                <label for="nb-gradefield">{{#str}}grade, local_netib{{/str}}</label>
+                <select id="nb-gradefield" name="grade"><option value="">–</option>{{#scale}}<option value="{{value}}"{{#iscurrent}} selected{{/iscurrent}}>{{label}}</option>{{/scale}}</select>
+            </div>
+            {{/hasscale}}
+            {{#hasrubric}}
+            {{#criteria}}
+            <fieldset class="nb-criterion">
+                <legend>{{description}}</legend>
+                {{#levels}}<label class="nb-level"><input type="radio" name="{{field}}" value="{{id}}"{{#ischosen}} checked{{/ischosen}}><span>{{definition}}</span><span class="nb-score">{{score}}</span></label>{{/levels}}
+                <input type="text" class="nb-remark" name="remark[{{id}}]" value="{{remark}}" aria-label="{{#str}}remarkfor, local_netib, {{description}}{{/str}}" placeholder="{{#str}}remark, local_netib{{/str}}">
+            </fieldset>
+            {{/criteria}}
+            {{#rubrictotal}}<p>{{#str}}rubrictotal, local_netib, {{rubrictotal}}{{/str}}</p>{{/rubrictotal}}
+            {{/hasrubric}}
+            {{#takescomments}}
+            <div class="nb-field">
+                {{#isplain}}
+                <label for="nb-comment">{{#str}}feedbackfield, local_netib{{/str}}</label>
+                <textarea id="nb-comment" name="comment" rows="4">{{comment}}</textarea>
+                {{#hasphrases}}<details class="nb-js"><summary class="nb-small">{{#str}}reusecomment, local_netib{{/str}}</summary><div class="nb-phrases">{{#phrases}}<button type="button">{{.}}</button>{{/phrases}}</div></details>{{/hasphrases}}
+                {{/isplain}}
+                {{^isplain}}<p><strong>{{#str}}feedbackfield, local_netib{{/str}}</strong></p><div class="nb-answer nb-rich">{{{richcomment}}}</div><p class="nb-hint">{{#str}}formattedcomment, local_netib{{/str}}</p>{{/isplain}}
+            </div>
+            {{/takescomments}}
+            {{#hasstates}}
+            <div class="nb-field">
+                <label for="nb-state">{{#str}}gradestate, local_netib{{/str}}</label>
+                <select id="nb-state" name="workflowstate">{{#states}}<option value="{{value}}"{{#iscurrent}} selected{{/iscurrent}}>{{label}}</option>{{/states}}</select>
+            </div>
+            {{/hasstates}}
+            {{#canreturn}}<label class="nb-choice"><input type="checkbox" name="addattempt" value="1"{{#returnchecked}} checked{{/returnchecked}}> {{#str}}returnforrevision, local_netib{{/str}}</label>{{/canreturn}}
+            {{#gradername}}<p class="nb-muted nb-small">{{#str}}gradedby, local_netib, {{gradername}}{{/str}}</p>{{/gradername}}
+            {{#classicurl}}<p class="nb-small"><a href="{{classicurl}}">{{#str}}feedbackfileslink, local_netib{{/str}}</a></p>{{/classicurl}}
+            <details class="nb-js nb-small nb-keys"><summary>{{#str}}shortcuts, local_netib{{/str}}</summary><p>{{#str}}shortcutlist, local_netib{{/str}}</p></details>
+            <div class="nb-gradebar">
+                <p class="nb-savestate" id="nb-gradestate" role="status"></p>
+                <div class="nb-actions">
+                    <button class="btn btn-primary" name="action" value="next">{{#str}}saveandnext, local_netib{{/str}}</button>
+                    <button class="btn" name="action" value="save">{{#str}}save{{/str}}</button>
+                </div>
+            </div>
+        </form>
+        {{/form}}
+    </section>
+</div>

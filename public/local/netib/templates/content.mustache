@@ -1,0 +1,80 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/content
+
+    Units and materials of a course for its teacher.
+
+    Context variables required for this template:
+    * see content.php
+
+    Example context (json):
+    {"id": 1, "units": [], "classicurl": "#", "lessonsurl": "#"}
+}}
+<header class="nb-head nb-head-row">
+    <h1>{{#str}}managecontent, local_netib{{/str}}</h1>
+    <div class="nb-actions"><a href="{{classicurl}}">{{#str}}moodleediting, local_netib{{/str}}</a>{{#previewurl}}{{> local_netib/student_view }}{{/previewurl}}</div>
+</header>
+{{#units}}
+<section class="nb-section nb-manage" id="unit-{{id}}" tabindex="-1">
+    <div class="nb-section-head">
+        <h2>{{name}}{{#iscurrent}} <span class="nb-tag">{{#str}}currentunit, local_netib{{/str}}</span>{{/iscurrent}}{{#ishidden}} <span class="nb-count">{{#str}}hiddenfromstudents, local_netib{{/str}}</span>{{/ishidden}}</h2>
+        {{#number}}{{#canupdate}}
+        <details class="nb-menu nb-menu-end">
+            <summary>{{#str}}unitoptions, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></summary>
+            <form method="post" action="content.php?id={{courseid}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="unit" value="{{id}}">
+                {{#cansetcurrent}}<button name="action" value="setcurrent">{{#str}}makecurrent, local_netib{{/str}}</button>{{/cansetcurrent}}
+                {{#canmoveup}}<button name="action" value="unitup">{{#str}}moveup, local_netib{{/str}}</button>{{/canmoveup}}
+                {{#canmovedown}}<button name="action" value="unitdown">{{#str}}movedown, local_netib{{/str}}</button>{{/canmovedown}}
+                {{#canhide}}{{#ishidden}}<button name="action" value="showunit">{{#str}}showtostudents, local_netib{{/str}}</button>{{/ishidden}}{{^ishidden}}<button name="action" value="hideunit">{{#str}}hidehomework, local_netib{{/str}}</button>{{/ishidden}}{{/canhide}}
+                {{#candelete}}<button name="action" value="deleteunit">{{#str}}deleteunit, local_netib{{/str}}</button>{{/candelete}}
+            </form>
+        </details>
+        {{/canupdate}}{{/number}}
+    </div>
+    {{#summary}}<div class="nb-rich nb-section-text">{{{summary}}}</div>{{/summary}}
+    {{#hasitems}}
+    <ul class="nb-list">
+        {{#items}}
+        <li class="nb-row nb-row-stack" id="item-{{cmid}}" tabindex="-1">
+            <div class="nb-row-main">{{#url}}<a class="nb-row-title" href="{{url}}">{{name}}</a>{{/url}}{{^url}}<span class="nb-row-title">{{name}}</span>{{/url}}
+                <div class="nb-row-meta"><span>{{type}}</span>{{#ishidden}}<span class="nb-status nb-status-closed">{{#str}}hiddenfromstudents, local_netib{{/str}}</span>{{/ishidden}}{{#lock}}<span>{{lock}}</span>{{/lock}}</div></div>
+            <div class="nb-row-side">
+                <form class="nb-order" method="post" action="content.php?id={{courseid}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="cm" value="{{cmid}}">
+                    <button class="nb-icon" name="action" value="up"{{#isfirst}} disabled{{/isfirst}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg><span class="nb-hidden">{{#str}}moveup, local_netib{{/str}}: {{name}}</span></button>
+                    <button class="nb-icon" name="action" value="down"{{#islast}} disabled{{/islast}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg><span class="nb-hidden">{{#str}}movedown, local_netib{{/str}}: {{name}}</span></button>
+                </form>
+                <a href="{{editurl}}">{{#str}}edit, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></a>
+                <details class="nb-menu nb-menu-end"><summary>{{#str}}moreactions, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></summary>
+                    <form method="post" action="content.php?id={{courseid}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="cm" value="{{cmid}}">
+                        {{#canhide}}{{#ishidden}}<button name="action" value="show">{{#str}}showtostudents, local_netib{{/str}}</button>{{/ishidden}}{{^ishidden}}<button name="action" value="hide">{{#str}}hidehomework, local_netib{{/str}}</button>{{/ishidden}}{{/canhide}}
+                        <button name="action" value="copy">{{#str}}duplicatehomework, local_netib{{/str}}</button>
+                        <label class="nb-moveto">{{#str}}movetounit, local_netib{{/str}} <select name="target">{{#units}}<option value="{{id}}">{{name}}</option>{{/units}}</select></label>
+                        <button name="action" value="moveto">{{#str}}move, local_netib{{/str}}</button>
+                    </form>
+                </details>
+            </div>
+        </li>
+        {{/items}}
+    </ul>
+    {{/hasitems}}
+    {{^hasitems}}<p class="nb-empty">{{#str}}emptyunit, local_netib{{/str}}</p>{{/hasitems}}
+    <p class="nb-actions nb-add"><span class="nb-muted">{{#str}}addhere, local_netib{{/str}}</span><a href="{{texturl}}">{{#str}}textlesson, local_netib{{/str}}</a><a href="{{fileurl}}">{{#str}}file, local_netib{{/str}}</a><a href="{{linkurl}}">{{#str}}weblink, local_netib{{/str}}</a>{{#homeworkurl}}<a href="{{homeworkurl}}">{{#str}}homework, local_netib{{/str}}</a>{{/homeworkurl}}<a href="{{quizurl}}">{{#str}}quiz, local_netib{{/str}}</a><a href="{{reuseurl}}">{{#str}}reuseshort, local_netib{{/str}}</a></p>
+    {{#number}}{{#canupdate}}
+    <details class="nb-more"><summary>{{#str}}renameunit, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></summary>
+        <form class="nb-more-body" method="post" action="content.php?id={{courseid}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="unit" value="{{id}}">
+            <div class="nb-field"><label for="nb-unitname-{{id}}">{{#str}}unitname, local_netib{{/str}}</label><input type="text" id="nb-unitname-{{id}}" name="name" value="{{name}}" maxlength="255" required></div>
+            {{#issummaryplain}}<div class="nb-field"><label for="nb-unittext-{{id}}">{{#str}}materialdescription, local_netib{{/str}}</label><textarea id="nb-unittext-{{id}}" name="text" rows="3">{{summarytext}}</textarea></div>{{/issummaryplain}}
+            <button class="btn" name="action" value="saveunit">{{#str}}savechanges{{/str}}</button>
+        </form>
+    </details>
+    {{/canupdate}}{{/number}}
+</section>
+{{/units}}
+{{#canadd}}
+<form class="nb-panel nb-filters" method="post" action="content.php?id={{id}}"><input type="hidden" name="sesskey" value="{{sesskey}}">
+    <div><label for="nb-newunit">{{#str}}newunit, local_netib{{/str}}</label><input type="text" id="nb-newunit" name="name" maxlength="255" required></div><button class="btn btn-primary" name="action" value="addunit">{{#str}}addunit, local_netib{{/str}}</button>
+</form>
+{{/canadd}}

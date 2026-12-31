@@ -1,0 +1,26 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/people
+
+    Teachers and students of a course.
+
+    Context variables required for this template:
+    * see people.php
+
+    Example context (json):
+    {"id": 1, "hasteachers": false, "hasstudents": false, "studentcount": 0}
+}}
+<header class="nb-head nb-head-row"><h1>{{#str}}people, local_netib{{/str}}</h1>
+    <div class="nb-actions">{{#manageurl}}<a href="{{manageurl}}">{{#str}}manageparticipants, local_netib{{/str}}</a>{{/manageurl}}{{#writeurl}}<a class="btn btn-primary" href="{{writeurl}}">{{#str}}writetostudents, local_netib{{/str}}</a>{{/writeurl}}</div>
+</header>
+<form class="nb-filters" method="get" action=""><input type="hidden" name="id" value="{{id}}">
+    {{#hasscopes}}<div><label for="nb-group">{{#str}}classsections, local_netib{{/str}}</label><select id="nb-group" name="group">{{#scopes}}<option value="{{value}}"{{#isselected}} selected{{/isselected}}>{{label}}</option>{{/scopes}}</select></div>{{/hasscopes}}
+    <div><label for="nb-q">{{#str}}searchstudent, local_netib{{/str}}</label><input id="nb-q" type="search" name="q" value="{{search}}"></div><button class="btn">{{#str}}applyfilters, local_netib{{/str}}</button>
+</form>
+{{#hasteachers}}<section class="nb-section"><h2>{{#str}}teachers{{/str}}</h2><ul class="nb-list nb-people">{{#teachers}}{{> local_netib/person }}{{/teachers}}</ul></section>{{/hasteachers}}
+<section class="nb-section"><h2>{{#str}}students{{/str}} <span class="nb-count">{{studentcount}}</span></h2>
+{{#hasstudents}}<ul class="nb-list nb-people">{{#students}}{{> local_netib/person }}{{/students}}</ul>{{/hasstudents}}
+{{^hasstudents}}<p class="nb-empty">{{#str}}nostudents, local_netib{{/str}}</p>{{/hasstudents}}</section>

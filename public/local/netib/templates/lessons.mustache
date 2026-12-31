@@ -1,0 +1,41 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/lessons
+
+    The units of a course. The current one is open, the others open on request.
+
+    Context variables required for this template:
+    * see lessons.php
+
+    Example context (json):
+    {"hasunits": true, "units": [{"id": 1, "number": 1, "name": "Sets", "isopen": true, "hasitems": false}]}
+}}
+<header class="nb-head nb-head-row">
+    <div>
+        <h1>{{#str}}lessons, local_netib{{/str}}</h1>
+    </div>
+    <div class="nb-actions">
+        {{#previewurl}}{{> local_netib/student_view }}{{/previewurl}}
+        {{#contenturl}}<a class="btn btn-primary" href="{{contenturl}}">{{#str}}managecontent, local_netib{{/str}}</a>{{/contenturl}}
+        {{#continue}}<a class="btn btn-primary" href="{{url}}">{{#str}}continue, local_netib{{/str}}: {{name}}</a>{{/continue}}
+    </div>
+</header>
+{{#progress}}{{> local_netib/progress_bar }}{{/progress}}
+{{#units}}
+<details class="nb-unit" id="unit-{{number}}"{{#isopen}} open{{/isopen}}>
+    <summary>
+        <h2>{{name}}</h2>
+        <span class="nb-unit-state">{{#iscurrent}}<span class="nb-tag">{{#str}}currentunit, local_netib{{/str}}</span>{{/iscurrent}}{{#isdone}}<span class="nb-status nb-status-done">{{#str}}unitdone, local_netib{{/str}}</span>{{/isdone}}{{^isdone}}{{#progress}}<span>{{progress}}</span>{{/progress}}{{/isdone}}{{#ishidden}}<span>{{#str}}hiddenfromstudents, local_netib{{/str}}</span>{{/ishidden}}{{#lock}}<span>{{#str}}locked, local_netib{{/str}}</span>{{/lock}}</span>
+    </summary>
+    <div class="nb-unit-body">
+        {{#lock}}<div class="nb-notice">{{{lock}}}</div>{{/lock}}
+        {{#summary}}<div class="nb-rich nb-section-text">{{{summary}}}</div>{{/summary}}
+        {{#hasitems}}<ul class="nb-list">{{#items}}{{> local_netib/course_row }}{{/items}}</ul>{{/hasitems}}
+        {{^hasitems}}{{^lock}}<p class="nb-empty">{{#str}}emptyunit, local_netib{{/str}}</p>{{/lock}}{{/hasitems}}
+    </div>
+</details>
+{{/units}}
+{{^hasunits}}<p class="nb-empty">{{#str}}nolessons, local_netib{{/str}}</p>{{/hasunits}}

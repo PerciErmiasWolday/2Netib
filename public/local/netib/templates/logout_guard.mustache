@@ -1,0 +1,38 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/logout_guard
+
+    Warns before logging out when this device still keeps homework that never reached the school. Tells the login
+    page who is leaving. Small enough to be in every page.
+
+    Context variables required for this template:
+    * userid - The person logged in.
+
+    Example context (json):
+    {"userid": 1}
+}}
+<script data-user="{{userid}}" data-text="{{#str}}kept_logout, local_netib{{/str}}">
+(function(own) {
+    document.addEventListener('click', function(event) {
+        var link = event.target.closest && event.target.closest('a[href*="/login/logout.php"]');
+        var count = 0;
+        if (!link) {
+            return;
+        }
+        try {
+            count = JSON.parse(localStorage.getItem('netib-kept') || '{}')[own.user];
+        } catch (error) {
+            count = 0;
+        }
+        if (count && !confirm(own.text)) {
+            event.preventDefault();
+            return;
+        }
+        // The answer to a logout says who is gone, but a page of Moodle may leave for the login page before it arrives.
+        document.cookie = 'netib_leaving=' + own.user + '; Max-Age=60; path=/; SameSite=Lax';
+    }, true);
+})(document.currentScript.dataset);
+</script>

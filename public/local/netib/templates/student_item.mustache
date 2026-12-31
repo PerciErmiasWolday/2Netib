@@ -1,0 +1,26 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/student_item
+
+    One assignment in a student's list.
+
+    Context variables required for this template:
+    * see local_netib\output\work_presenter::student_item
+
+    Example context (json):
+    {"name": "Fractions worksheet", "coursename": "Mathematics Grade 9", "url": "#", "due": "Due Fri 09 Jan, 08:00", "points": "20 points", "status": {"label": "To do", "style": "open"}, "action": {"label": "Start homework", "isprimary": true} }
+}}
+<li class="nb-row nb-row-stack">
+    <div class="nb-row-main">
+        <a class="nb-row-title" href="{{url}}">{{name}}</a>
+        <div class="nb-row-meta">{{^iscourse}}<span>{{coursename}}</span>{{/iscourse}}{{#due}}<span>{{due}}</span>{{/due}}{{#points}}<span>{{points}}</span>{{/points}}</div>
+        <div><span class="nb-status nb-status-{{status.style}}">{{status.label}}</span></div>
+    </div>
+    <div class="nb-row-side">
+        {{#grade}}<span class="nb-score">{{grade}}</span>{{/grade}}
+        <a class="btn btn-sm{{#action.isprimary}} btn-primary{{/action.isprimary}}{{^action.isprimary}} btn-outline-primary{{/action.isprimary}}" href="{{url}}">{{action.label}}<span class="nb-hidden">: {{name}}</span></a>
+    </div>
+</li>

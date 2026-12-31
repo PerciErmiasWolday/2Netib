@@ -1,0 +1,16 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/progress_bar
+
+    How many required lessons are done, in words and as a bar.
+
+    Context variables required for this template:
+    * see local_netib\local\outline::get_progress
+
+    Example context (json):
+    {"text": "2 of 5 lessons done", "done": 2, "all": 5}
+}}
+<p class="nb-progress"><progress value="{{done}}" max="{{all}}" aria-hidden="true"></progress> <span>{{text}}</span></p>

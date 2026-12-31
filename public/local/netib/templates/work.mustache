@@ -1,0 +1,116 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/work
+
+    One assignment for its student.
+
+    Context variables required for this template:
+    * see local_netib\output\work
+
+    Example context (json):
+    {"name": "Fractions worksheet", "coursename": "Mathematics Grade 9", "courseurl": "#", "backurl": "#", "due": "Fri 09 Jan, 08:00", "status": {"label": "To do", "style": "open"}, "details": [], "classicurl": "#"}
+}}
+<div class="nb-narrow">
+<a class="nb-back" href="{{backurl}}">{{^ispreview}}{{#str}}assignments, local_netib{{/str}}{{/ispreview}}{{#ispreview}}{{#str}}backtograding, local_netib{{/str}}{{/ispreview}}</a>
+{{#ispreview}}<p class="nb-notice">{{#str}}previewnotice, local_netib{{/str}}</p>{{/ispreview}}
+{{#haserrors}}<div class="nb-notice nb-notice-error" role="alert"><h2>{{#str}}notsavedheading, local_netib{{/str}}</h2>{{#errors}}<p>{{.}}</p>{{/errors}}</div>{{/haserrors}}
+{{#done}}
+<section class="nb-notice nb-notice-ok" role="status" id="nb-done">
+    <h2>{{#str}}handedin, local_netib{{/str}}</h2>
+    <dl class="nb-facts">
+        <dt>{{#str}}assignment, local_netib{{/str}}</dt><dd>{{name}}</dd>
+        <dt>{{#str}}receivedat, local_netib{{/str}}</dt><dd>{{time}}</dd>
+        <dt>{{#str}}files, local_netib{{/str}}</dt><dd>{{files}}{{#hasanswer}} {{#str}}andtypedanswer, local_netib{{/str}}{{/hasanswer}}</dd>
+        <dt>{{#str}}detail_attempt, local_netib{{/str}}</dt><dd>{{attempt}}</dd>
+    </dl>
+    <p class="nb-actions"><a class="btn btn-primary" href="{{assignmentsurl}}">{{#str}}backtoassignments, local_netib{{/str}}</a> <a class="btn" href="#nb-mywork">{{#str}}action_viewsubmission, local_netib{{/str}}</a>{{#steps}} <a href="{{uniturl}}">{{#str}}backtounit, local_netib{{/str}} {{unit}}</a>{{/steps}}</p>
+</section>
+{{/done}}
+<header class="nb-head">
+    <h1>{{name}}</h1>
+    <p>{{#teachers}}{{teachers}}{{/teachers}}{{#contacturl}} · <a href="{{contacturl}}">{{#str}}contactteacher, local_netib{{/str}}</a>{{/contacturl}}</p>
+</header>
+<dl class="nb-facts nb-section">
+    {{#opens}}<dt>{{#str}}opens, local_netib{{/str}}</dt><dd>{{opens}}</dd>{{/opens}}
+    <dt>{{#str}}due, local_netib{{/str}}</dt><dd>{{#due}}{{due}}{{/due}}{{^due}}{{#str}}nodeadline, local_netib{{/str}}{{/due}}{{#distance}} <span class="nb-muted">({{distance}})</span>{{/distance}}</dd>
+    {{#closes}}<dt>{{#str}}acceptedlateuntil, local_netib{{/str}}</dt><dd>{{closes}}</dd>{{/closes}}
+    <dt>{{#str}}status, local_netib{{/str}}</dt><dd><span id="nb-status" class="nb-status nb-status-{{status.style}}">{{status.label}}</span></dd>
+    {{#points}}<dt>{{#str}}maxpoints, local_netib{{/str}}</dt><dd>{{points}}</dd>{{/points}}
+</dl>
+{{#result}}
+<section class="nb-panel nb-section" id="nb-feedback">
+    <h2>{{#str}}teacherfeedback, local_netib{{/str}}</h2>
+    {{> local_netib/feedback }}
+    {{#feedbackurl}}<p class="nb-small"><a href="{{feedbackurl}}">{{#str}}askfeedback, local_netib{{/str}}</a></p>{{/feedbackurl}}
+</section>
+{{/result}}
+{{#returned}}
+<section class="nb-notice nb-section" id="nb-returned">
+    <h2>{{#str}}whattoimprove, local_netib{{/str}}</h2>
+    {{#result}}{{> local_netib/feedback }}{{/result}}
+    {{^result}}<p>{{#str}}returnedwithoutfeedback, local_netib{{/str}}</p>{{/result}}
+</section>
+{{/returned}}
+{{#instructions}}
+<section class="nb-section">
+    <h2>{{#str}}instructions, local_netib{{/str}}</h2>
+    <div class="nb-rich">{{{instructions}}}</div>
+</section>
+{{/instructions}}
+{{#hasattachments}}
+<section class="nb-section">
+    <h2>{{#str}}teacherfiles, local_netib{{/str}}</h2>
+    <ul class="nb-list">{{#attachments}}<li class="nb-row"><a class="nb-row-title" href="{{url}}">{{name}}</a><span class="nb-row-meta">{{type}}, {{size}}</span></li>{{/attachments}}</ul>
+</section>
+{{/hasattachments}}
+{{#isclosed}}<p class="nb-notice nb-notice-error">{{#str}}closednotice, local_netib{{/str}}</p>{{/isclosed}}
+{{#kept}}<div id="nb-kept" class="nb-notice nb-section" role="status" hidden data-user="{{user}}" data-place="{{place}}" data-secret="{{secret}}" data-hashes="{{hashes}}" data-answer="{{answer}}" data-strings="{{strings}}"></div>{{/kept}}
+{{#form}}
+<p id="nb-restored" class="nb-notice nb-section" role="status" hidden>{{#str}}kept_restored, local_netib{{/str}}</p>
+{{> local_netib/work_form }}{{/form}}
+{{#latest}}
+<section class="nb-panel nb-section" id="nb-mywork">
+    <h2>{{#str}}yourwork, local_netib{{/str}}</h2>
+    {{> local_netib/attempt }}
+</section>
+{{/latest}}
+{{#hasattempts}}
+<details class="nb-more">
+    <summary>{{#str}}earlierattempts, local_netib{{/str}}</summary>
+    <div class="nb-more-body">
+        {{#attempts}}
+        <section class="nb-section">
+            {{> local_netib/attempt }}
+            {{#result}}<h3 class="nb-group">{{#str}}teacherfeedback, local_netib{{/str}}</h3>{{> local_netib/feedback }}{{/result}}
+        </section>
+        {{/attempts}}
+    </div>
+</details>
+{{/hasattempts}}
+<details class="nb-more">
+    <summary>{{#str}}moredetails, local_netib{{/str}}</summary>
+    <div class="nb-more-body">
+        <dl class="nb-facts">{{#details}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/details}}</dl>
+        {{^ispreview}}<p class="nb-hint"><a href="{{classicurl}}">{{#str}}classicpage, local_netib{{/str}}</a></p>{{/ispreview}}
+    </div>
+</details>
+{{#steps}}{{> local_netib/steps }}{{/steps}}
+</div>
+<dialog class="nb-viewer" id="nb-viewer" aria-label="{{#str}}act_view, local_netib{{/str}}">
+    <div class="nb-viewer-bar">
+        <strong id="nb-viewer-label"></strong>
+        <div class="nb-actions">
+            {{#form}}{{#acceptsphotos}}
+            <button type="button" class="btn btn-sm" data-viewer="rotate" hidden>{{#str}}act_rotate, local_netib{{/str}}</button>
+            <label class="nb-retake" hidden data-viewer="retake"><input type="file" accept="image/*" capture="environment"><span class="btn btn-sm">{{#str}}act_retake, local_netib{{/str}}</span></label>
+            {{/acceptsphotos}}{{/form}}
+            <button type="button" class="btn btn-sm" data-viewer="previous">{{#str}}previous{{/str}}</button>
+            <button type="button" class="btn btn-sm" data-viewer="next">{{#str}}next{{/str}}</button>
+            <button type="button" class="btn btn-sm" data-viewer="close">{{#str}}act_close, local_netib{{/str}}</button>
+        </div>
+    </div>
+    <div class="nb-viewer-stage"><img alt="" id="nb-viewer-image"></div>
+</dialog>

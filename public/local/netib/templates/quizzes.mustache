@@ -1,0 +1,31 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/quizzes
+
+    Quizzes of a course.
+
+    Context variables required for this template:
+    * see quizzes.php
+
+    Example context (json):
+    {"hasrows": false}
+}}
+<header class="nb-head nb-head-row"><h1>{{#str}}quizzes, local_netib{{/str}}</h1>{{#addurl}}<a class="btn" href="{{addurl}}">{{#str}}addquiz, local_netib{{/str}}</a>{{/addurl}}</header>
+{{#hasrows}}<ul class="nb-list">{{#rows}}
+<li class="nb-row nb-row-stack">
+    <div class="nb-row-main">
+        <a class="nb-row-title" href="{{url}}">{{name}}</a>
+        <div class="nb-row-meta">{{#opens}}<span>{{opens}}</span>{{/opens}}{{#closes}}<span>{{closes}}</span>{{/closes}}{{#ishidden}}<span>{{#str}}hiddenfromstudents, local_netib{{/str}}</span>{{/ishidden}}</div>
+        {{#status}}<div><span class="nb-status nb-status-{{style}}">{{label}}</span></div>{{/status}}
+    </div>
+    <div class="nb-row-side">
+        {{#grade}}<span class="nb-score">{{grade}}</span>{{/grade}}
+        {{#tograde}}<a class="btn btn-sm btn-primary" href="{{url}}">{{label}}</a>{{/tograde}}
+        {{#action}}<a class="btn btn-sm{{#isprimary}} btn-primary{{/isprimary}}" href="{{url}}">{{action}}<span class="nb-hidden">: {{name}}</span></a>{{/action}}
+    </div>
+</li>
+{{/rows}}</ul>{{/hasrows}}
+{{^hasrows}}<p class="nb-empty">{{#str}}noquizzes, local_netib{{/str}}</p>{{/hasrows}}

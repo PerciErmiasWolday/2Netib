@@ -1,0 +1,16 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template theme_netib/frame_guest
+
+    Header for somebody who has not logged in.
+
+    Example context (json):
+    {"sitename": "2Netib", "homeurl": "#", "loginurl": "#"}
+}}
+<header class="nb-header nb-header-guest">
+    <a class="nb-brand" href="{{homeurl}}"><span>{{sitename}}</span></a>
+    <div class="nb-tools"><a href="{{loginurl}}">{{#str}}login{{/str}}</a></div>
+</header>

@@ -1,0 +1,26 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/progress
+
+    Progress of every student in a class.
+
+    Context variables required for this template:
+    * see progress.php
+
+    Example context (json):
+    {"id": 1, "scopename": "Section 9A", "hasrows": false}
+}}
+<header class="nb-head nb-head-row"><div><h1>{{#str}}classprogress, local_netib{{/str}}</h1><p>{{scopename}}</p></div>{{#reporturl}}<a href="{{reporturl}}">{{#str}}lessonreport, local_netib{{/str}}</a>{{/reporturl}}</header>
+{{#hasscopes}}<form class="nb-filters" method="get" action=""><input type="hidden" name="id" value="{{id}}"><div><label for="nb-group">{{#str}}classsections, local_netib{{/str}}</label><select id="nb-group" name="group">{{#scopes}}<option value="{{value}}"{{#isselected}} selected{{/isselected}}>{{label}}</option>{{/scopes}}</select></div><button class="btn">{{#str}}applyfilters, local_netib{{/str}}</button></form>{{/hasscopes}}
+{{#hasrows}}
+<div class="nb-scroll" tabindex="0" role="region" aria-label="{{#str}}classprogress, local_netib{{/str}}">
+<table class="nb-table">
+    <thead><tr><th scope="col">{{#str}}student, grades{{/str}}</th><th scope="col" class="nb-num">{{#str}}figure_submitted, local_netib{{/str}}</th><th scope="col" class="nb-num">{{#str}}rosterfilter_missing, local_netib{{/str}}</th>{{#haslessons}}<th scope="col" class="nb-num">{{#str}}lessonsdone, local_netib{{/str}}</th>{{/haslessons}}{{#canwrite}}<th scope="col"><span class="nb-hidden">{{#str}}write, local_netib{{/str}}</span></th>{{/canwrite}}</tr></thead>
+    <tbody>{{#rows}}<tr><th scope="row">{{name}}</th><td class="nb-num">{{handedin}}</td><td class="nb-num{{#hasmissing}} nb-urgent{{/hasmissing}}">{{missing}}</td>{{#haslessons}}<td class="nb-num">{{lessons}}</td>{{/haslessons}}{{#canwrite}}<td class="nb-num"><a href="{{contacturl}}">{{#str}}write, local_netib{{/str}}<span class="nb-hidden">: {{name}}</span></a></td>{{/canwrite}}</tr>{{/rows}}</tbody>
+</table>
+</div>
+{{/hasrows}}
+{{^hasrows}}<p class="nb-empty">{{#str}}nostudents, local_netib{{/str}}</p>{{/hasrows}}

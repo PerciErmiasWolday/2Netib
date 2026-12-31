@@ -1,0 +1,16 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/result
+
+    One grade: points, percentage and letter.
+
+    Context variables required for this template:
+    * see local_netib\output\grades::export_result
+
+    Example context (json):
+    {"text": "116 / 140", "percentage": "82.9%", "letter": "B"}
+}}
+<span class="nb-score">{{text}}</span>{{#percentage}} <span class="nb-percent">{{percentage}}</span>{{/percentage}}{{#letter}} <span class="nb-letter"><span class="nb-hidden">{{#str}}lettergrade, local_netib{{/str}} </span>{{letter}}</span>{{/letter}}

@@ -1,0 +1,58 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template theme_netib/frame
+
+    Header and main navigation of every page. On a wide screen it is a column beside the page; on a phone the destinations sit at
+    the bottom of the screen and the rest at the top. Every part works without JavaScript.
+
+    Context variables required for this template:
+    * see theme_netib\output\frame
+
+    Example context (json):
+    {
+        "sitename": "2Netib",
+        "homeurl": "#",
+        "hasnav": true,
+        "nav": [{"text": "Today", "url": "#", "isactive": true, "icon": "M4 11l8-7 8 7v9h-5v-6H9v6H4z"}],
+        "fullname": "Hanna Tesfaye",
+        "initials": "HT",
+        "account": [{"text": "Log out", "url": "#"}]
+    }
+}}
+{{#loginas}}<p class="nb-loginas">{{loginas}}</p>{{/loginas}}
+<header class="nb-header" data-count="{{count}}">
+    <a class="nb-brand" href="{{homeurl}}">{{#logo}}<img src="{{logo}}" alt="{{sitename}}">{{/logo}}{{^logo}}<span>{{sitename}}</span>{{/logo}}</a>
+    {{#hasnav}}
+    <nav class="nb-nav" aria-label="{{#str}}mainmenu, theme_netib{{/str}}">
+        <ul>
+            {{#nav}}<li><a href="{{url}}"{{#isactive}} aria-current="page"{{/isactive}}{{#iscourses}} data-courses="1"{{/iscourses}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{icon}}"/></svg><span>{{text}}</span></a></li>{{/nav}}
+        </ul>
+    </nav>
+    {{/hasnav}}
+    <div class="nb-tools">
+        {{#hasmessaging}}
+        <a class="nb-tool" href="{{messagesurl}}"{{#ismessages}} aria-current="page"{{/ismessages}}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg>
+            <span class="nb-tool-label">{{#str}}inbox, theme_netib{{/str}}</span>
+            {{#unreadmessages}}<span class="nb-badge">{{unreadmessages}}<span class="nb-hidden"> {{#str}}unread, theme_netib{{/str}}</span></span>{{/unreadmessages}}
+        </a>
+        {{/hasmessaging}}
+        <a class="nb-tool" href="{{notificationsurl}}"{{#isnotifications}} aria-current="page"{{/isnotifications}}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7M10 20h4"/></svg>
+            <span class="nb-tool-label">{{#str}}notifications, message{{/str}}</span>
+            {{#unreadnotifications}}<span class="nb-badge">{{unreadnotifications}}<span class="nb-hidden"> {{#str}}unread, theme_netib{{/str}}</span></span>{{/unreadnotifications}}
+        </a>
+        <details class="nb-account">
+            <summary class="nb-tool"><span class="nb-initials" aria-hidden="true">{{initials}}</span><span class="nb-tool-label">{{#str}}account, theme_netib{{/str}}<span class="nb-hidden">: {{fullname}}</span></span></summary>
+            <div class="nb-account-menu">
+                <p>{{fullname}}</p>
+                <ul>{{#account}}<li><a href="{{url}}">{{text}}</a></li>{{/account}}</ul>
+                {{#haslanguages}}<ul class="nb-account-languages" aria-label="{{#str}}language{{/str}}">{{#languages}}<li><a href="{{url}}" lang="{{code}}"{{#iscurrent}} aria-current="true"{{/iscurrent}}>{{name}}</a></li>{{/languages}}</ul>{{/haslanguages}}
+            </div>
+        </details>
+    </div>
+</header>
+<script src="{{script}}" data-loading="{{#str}}loading, theme_netib{{/str}}" data-failed="{{#str}}coursesfailed, theme_netib{{/str}}" data-close="{{#str}}closebuttontitle{{/str}}" defer></script>

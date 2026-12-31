@@ -1,0 +1,30 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/announcements
+
+    Announcements of one course or of all.
+
+    Context variables required for this template:
+    * see announcements.php
+
+    Example context (json):
+    {"title": "Announcements", "hasrows": false, "iscourse": true}
+}}
+<header class="nb-head nb-head-row">
+    <h1>{{title}}</h1>
+    {{#addurl}}<a class="btn btn-primary" href="{{addurl}}">{{#str}}newannouncement, local_netib{{/str}}</a>{{/addurl}}
+</header>
+{{#hasrows}}<ul class="nb-list nb-section">{{#rows}}
+<li class="nb-row">
+    <div class="nb-row-main">
+        <a class="nb-row-title" href="{{url}}">{{subject}}</a>
+        <div class="nb-row-meta">{{#isunread}}<span class="nb-tag">{{#str}}unread, local_netib{{/str}}</span>{{/isunread}}{{^iscourse}}<span>{{coursename}}</span>{{/iscourse}}<span>{{author}}</span><span>{{moment}}</span>{{#isscheduled}}<span>{{#str}}scheduled, local_netib{{/str}}</span>{{/isscheduled}}{{#audience}}<span>{{audience}}</span>{{/audience}}{{#hasfiles}}<span>{{#str}}withfiles, local_netib{{/str}}</span>{{/hasfiles}}</div>
+        <p class="nb-small nb-summary">{{summary}}</p>
+    </div>
+</li>
+{{/rows}}</ul>{{/hasrows}}
+{{^hasrows}}<p class="nb-empty">{{#str}}noannouncements, local_netib{{/str}}</p>{{/hasrows}}
+{{#allurl}}<p><a href="{{allurl}}">{{#str}}allannouncements, local_netib{{/str}}</a></p>{{/allurl}}

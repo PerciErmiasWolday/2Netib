@@ -1,0 +1,27 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/extension
+
+    A later deadline for one student.
+
+    Context variables required for this template:
+    * see extension.php
+
+    Example context (json):
+    {"student": "Hanna Tesfaye", "name": "Fractions worksheet", "listurl": "#"}
+}}
+<div class="nb-narrow">
+<a class="nb-back" href="{{listurl}}">{{#str}}backtograding, local_netib{{/str}}</a>
+<header class="nb-head"><h1>{{#str}}givemoretime, local_netib{{/str}}</h1><p>{{student}}</p></header>
+<dl class="nb-facts"><dt>{{#str}}assignment, local_netib{{/str}}</dt><dd>{{name}}</dd>{{#due}}<dt>{{#str}}due, local_netib{{/str}}</dt><dd>{{due}}</dd>{{/due}}{{#current}}<dt>{{#str}}extendeduntil, local_netib{{/str}}</dt><dd>{{current}}</dd>{{/current}}</dl>
+<form method="post" action="{{action}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="group" value="{{group}}">
+    <fieldset class="nb-field"><legend>{{#str}}newdeadline, local_netib{{/str}}</legend>
+        <input type="date" name="untildate" value="{{until.date}}" required aria-label="{{#str}}duedate, local_netib{{/str}}"{{#error}} aria-invalid="true" aria-describedby="nb-until-error"{{/error}}> <input type="time" name="untiltime" value="{{until.time}}" required aria-label="{{#str}}duetime, local_netib{{/str}}">
+        {{#error}}<p class="nb-error" id="nb-until-error" role="alert">{{error}}</p>{{/error}}
+    </fieldset>
+    <div class="nb-actions"><button class="btn btn-primary" name="action" value="save">{{#str}}givemoretime, local_netib{{/str}}</button>{{#current}}<button class="btn" name="action" value="remove">{{#str}}removeextension, local_netib{{/str}}</button>{{/current}}<a href="{{listurl}}">{{#str}}cancel, moodle{{/str}}</a></div>
+</form>
+</div>

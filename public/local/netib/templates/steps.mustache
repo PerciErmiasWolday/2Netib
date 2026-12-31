@@ -1,0 +1,20 @@
+{{!
+    This file is part of 2Netib, which is built on Moodle - http://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+}}
+{{!
+    @template local_netib/steps
+
+    What comes before and after an activity, and the unit it belongs to.
+
+    Context variables required for this template:
+    * see local_netib\output\parts::steps
+
+    Example context (json):
+    {"unit": "Sets", "uniturl": "#", "next": {"name": "Exercises", "url": "#"} }
+}}
+<nav class="nb-steps" aria-label="{{#str}}lessonsteps, local_netib{{/str}}">
+    {{#previous}}<a class="nb-step" href="{{url}}" rel="prev"><span>{{#str}}previousitem, local_netib{{/str}}</span>{{name}}</a>{{/previous}}
+    <a class="nb-step nb-step-unit" href="{{uniturl}}"><span>{{#str}}backtounit, local_netib{{/str}}</span>{{unit}}</a>
+    {{#next}}<a class="nb-step nb-step-next" href="{{url}}" rel="next"><span>{{#str}}nextitem, local_netib{{/str}}</span>{{name}}</a>{{/next}}
+</nav>
